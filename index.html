@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>小小身體語言探索家｜幼兒言語治療互動遊戲</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Noto Sans TC fallback for cross-platform rounded feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FBF8F1',      // 暖米白背景
+                        butter: '#F7E396',     // 奶油黃
+                        mint: '#B8DEC9',       // 薄荷綠
+                        sky: '#A9CEE8',        // 柔霧天藍
+                        peach: '#F5CBBF',      // 暖蜜桃粉
+                        cocoa: '#5A463B',      // 圓潤暖深棕
+                        cocoaSoft: '#7D6659',  // 柔和淺棕
+                    },
+                    fontFamily: {
+                        kid: ['"PingFang HK"', '"Noto Sans TC"', '"Microsoft JhengHei"', '"Hiragino Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 全局觸控與繪本紙張背景 */
+        html, body {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-user-select: none;
+            user-select: none;
+            background-color: #FBF8F1;
+            color: #5A463B;
+            font-family: "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Hiragino Sans", sans-serif;
+            overflow-x: hidden;
+        }
+
+        body {
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(247, 227, 150, 0.35) 0%, rgba(247, 227, 150, 0) 26%),
+                radial-gradient(circle at 88% 14%, rgba(169, 206, 232, 0.32) 0%, rgba(169, 206, 232, 0) 24%),
+                radial-gradient(circle at 82% 84%, rgba(184, 222, 201, 0.34) 0%, rgba(184, 222, 201, 0) 28%),
+                radial-gradient(circle at 14% 80%, rgba(245, 203, 191, 0.30) 0%, rgba(245, 203, 191, 0) 24%),
+                radial-gradient(rgba(90, 70, 59, 0.045) 1.5px, transparent 1.5px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 30px 30px;
+            background-attachment: fixed;
+        }
+
+        /* 圓潤立體按鈕（最小觸控高度 52px） */
+        .kid-btn {
+            min-height: 52px;
+            border: 3px solid #5A463B;
+            box-shadow: 0 5px 0 #5A463B;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+        .kid-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #5A463B;
+        }
+        .kid-btn:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #5A463B;
+        }
+        .kid-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        /* 較小但仍易點的按鈕 */
+        .kid-btn-sm {
+            min-height: 44px;
+            border: 2.5px solid #5A463B;
+            box-shadow: 0 3.5px 0 #5A463B;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.2s ease;
+            cursor: pointer;
+        }
+        .kid-btn-sm:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #5A463B;
+        }
+
+        /* 繪本風圓角卡片 */
+        .kid-card {
+            background-color: #FFFFFF;
+            border: 3px solid #5A463B;
+            border-radius: 1.75rem;
+            box-shadow: 0 6px 0 rgba(90, 70, 59, 0.16);
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .kid-card-interactive {
+            cursor: pointer;
+        }
+        .kid-card-interactive:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 9px 0 rgba(90, 70, 59, 0.2);
+        }
+        .kid-card-interactive:active {
+            transform: translateY(3px) scale(0.985);
+            box-shadow: 0 2px 0 rgba(90, 70, 59, 0.18);
+        }
+
+        /* 純白插畫無縫容器 */
+        .illus-frame {
+            background-color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .illus-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            pointer-events: none;
+            display: block;
+        }
+        .illus-fallback {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #7D6659;
+            padding: 0.5rem;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* 動畫效果 */
+        @keyframes bounceTap {
+            0%, 100% { transform: scale(1); }
+            35% { transform: scale(1.09) translateY(-6px); }
+            65% { transform: scale(0.97); }
+        }
+        .animate-bounce-tap {
+            animation: bounceTap 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes softWobble {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px) rotate(-1.5deg); }
+            40% { transform: translateX(8px) rotate(1.5deg); }
+            60% { transform: translateX(-5px) rotate(-0.8deg); }
+            80% { transform: translateX(5px) rotate(0.8deg); }
+        }
+        .animate-wobble {
+            animation: softWobble 0.45s ease-in-out;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            65% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes pulseRecord {
+            0% { box-shadow: 0 5px 0 #5A463B, 0 0 0 0 rgba(239, 108, 108, 0.65); }
+            70% { box-shadow: 0 5px 0 #5A463B, 0 0 0 18px rgba(239, 108, 108, 0); }
+            100% { box-shadow: 0 5px 0 #5A463B, 0 0 0 0 rgba(239, 108, 108, 0); }
+        }
+        .is-recording {
+            animation: pulseRecord 1.1s infinite;
+            background-color: #F28B82 !important;
+            color: #FFFFFF !important;
+        }
+
+        .glow-mint {
+            box-shadow: 0 0 0 6px rgba(184, 222, 201, 0.9), 0 6px 0 #5A463B !important;
+            border-color: #3F8C65 !important;
+        }
+        .tint-peach {
+            background-color: #FDEAE4 !important;
+            border-color: #D98A76 !important;
+        }
+
+        /* 3D 翻牌 */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 1.4rem;
+            border: 3px solid #5A463B;
+            box-shadow: 0 5px 0 rgba(90, 70, 59, 0.16);
+        }
+        .flip-back {
+            transform: rotateY(180deg);
+            background-color: #FFFFFF;
+        }
+
+        /* 彩紙畫布 */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 80;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- 慶祝彩紙畫布 -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- 頂部導覽列 -->
+    <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
+        <!-- 回首頁與標題 -->
+        <button id="homeBtn" class="flex items-center gap-3 text-left group focus:outline-none min-h-[52px]" aria-label="返回主頁">
+            <div class="w-13 h-13 sm:w-14 sm:h-14 px-3 py-2.5 rounded-2xl bg-butter border-[3px] border-cocoa shadow-[0_4px_0_#5A463B] flex items-center justify-center group-active:translate-y-1 transition-transform text-2xl sm:text-3xl">
+                🏠
+            </div>
+            <div>
+                <h1 id="appTitle" class="text-xl sm:text-2xl font-black tracking-wide text-cocoa leading-tight">小小身體語言探索家</h1>
+                <p id="appSubtitle" class="text-xs sm:text-sm font-bold text-cocoaSoft">一齊聽、一齊講、認識我嘅身體！</p>
+            </div>
+        </button>
+
+        <!-- 控制按鈕列 -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+            <!-- 星星計分徽章 -->
+            <div class="bg-white border-[3px] border-cocoa rounded-2xl px-3.5 py-1.5 min-h-[52px] shadow-[0_4px_0_rgba(90,70,59,0.18)] flex items-center gap-2">
+                <span id="headerStarIcon" class="text-2xl leading-none">⭐</span>
+                <div class="flex flex-col leading-tight">
+                    <span id="starBadgeLabel" class="text-[11px] font-bold text-cocoaSoft">小星星</span>
+                    <span class="text-base sm:text-lg font-black text-cocoa"><span id="starCount">0</span> / 5</span>
+                </div>
+            </div>
+
+            <!-- 語言切換 -->
+            <button id="langToggleBtn" class="kid-btn bg-sky px-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5" aria-label="切換語言">
+                <span>🗣️</span>
+                <span id="langLabel">粵語 (HK)</span>
+            </button>
+
+            <!-- 聲音開關 -->
+            <button id="soundToggleBtn" class="kid-btn bg-mint px-3.5 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-1.5" aria-label="開關聲音">
+                <span id="soundIcon">🔊</span>
+                <span id="soundLabel" class="hidden sm:inline">開聲</span>
+            </button>
+
+            <!-- 設定（更換圖片） -->
+            <button id="settingsBtn" class="kid-btn bg-white px-3.5 rounded-2xl font-bold text-xl flex items-center justify-center" aria-label="更換圖片設定" title="更換圖片">
+                ⚙️
+            </button>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-3 sm:py-5 flex flex-col items-center">
+
+        <!-- ==================== 主頁 ==================== -->
+        <section id="viewHome" class="w-full flex flex-col items-center gap-6">
+            <!-- 歡迎橫幅 -->
+            <div class="w-full max-w-3xl bg-white border-[3px] border-cocoa rounded-3xl px-6 py-4 text-center shadow-[0_6px_0_rgba(90,70,59,0.12)]">
+                <p id="welcomeTitle" class="text-lg sm:text-2xl font-black text-cocoa mb-1">👋 你好呀小探索家！今日想玩邊個遊戲？</p>
+                <p id="welcomeDesc" class="text-sm sm:text-base font-medium text-cocoaSoft">儲滿 5 粒小星星就會有驚喜慶祝，一齊加油啦！</p>
+            </div>
+
+            <!-- 三大模式選擇 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full">
+                <!-- 模式一 -->
+                <button onclick="openMode('listen')" class="kid-card kid-card-interactive bg-peach/55 p-6 flex flex-col items-center text-center gap-3 min-h-[210px]">
+                    <div class="w-20 h-20 rounded-full bg-white border-[3px] border-cocoa flex items-center justify-center text-4xl shadow-sm">
+                        👂
+                    </div>
+                    <span id="m1Tag" class="px-3.5 py-1 rounded-full bg-butter border-2 border-cocoa text-xs sm:text-sm font-bold">模式一・聽覺理解</span>
+                    <h2 id="m1Title" class="text-xl sm:text-2xl font-black text-cocoa">聽指令找一找</h2>
+                    <p id="m1Desc" class="text-sm sm:text-base text-cocoaSoft font-medium">聽清楚題目，搵出正確嘅身體部位同功能！</p>
+                </button>
+
+                <!-- 模式二 -->
+                <button onclick="openMode('speak')" class="kid-card kid-card-interactive bg-mint/60 p-6 flex flex-col items-center text-center gap-3 min-h-[210px]">
+                    <div class="w-20 h-20 rounded-full bg-white border-[3px] border-cocoa flex items-center justify-center text-4xl shadow-sm">
+                        🎙️
+                    </div>
+                    <span id="m2Tag" class="px-3.5 py-1 rounded-full bg-butter border-2 border-cocoa text-xs sm:text-sm font-bold">模式二・口語表達</span>
+                    <h2 id="m2Title" class="text-xl sm:text-2xl font-black text-cocoa">我會講句子</h2>
+                    <p id="m2Desc" class="text-sm sm:text-base text-cocoaSoft font-medium">揀選動作砌出完整句子，仲可以錄音跟讀！</p>
+                </button>
+
+                <!-- 模式三 -->
+                <button onclick="openMode('match')" class="kid-card kid-card-interactive bg-sky/60 p-6 flex flex-col items-center text-center gap-3 min-h-[210px]">
+                    <div class="w-20 h-20 rounded-full bg-white border-[3px] border-cocoa flex items-center justify-center text-4xl shadow-sm">
+                        🃏
+                    </div>
+                    <span id="m3Tag" class="px-3.5 py-1 rounded-full bg-butter border-2 border-cocoa text-xs sm:text-sm font-bold">模式三・語意聯想</span>
+                    <h2 id="m3Title" class="text-xl sm:text-2xl font-black text-cocoa">功能配對樂</h2>
+                    <p id="m3Desc" class="text-sm sm:text-base text-cocoaSoft font-medium">翻開卡片，將身體部位同對應動作配成一對！</p>
+                </button>
+            </div>
+
+            <!-- 身體部位小圖鑑 -->
+            <div class="w-full bg-white/85 border-[3px] border-cocoa rounded-3xl p-4 sm:p-6 shadow-[0_5px_0_rgba(90,70,59,0.1)]">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+                    <h3 id="glossaryTitle" class="text-lg sm:text-xl font-black text-cocoa">📖 身體部位小圖鑑</h3>
+                    <span id="glossaryHint" class="text-xs sm:text-sm font-bold text-cocoaSoft bg-butter/60 px-3 py-1 rounded-full border border-cocoa/40">撳一下聽發音</span>
+                </div>
+                <div id="glossaryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 sm:gap-4">
+                    <!-- JS 動態生成 6 張正方形純白卡片 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 模式一：聽指令找一找 ==================== -->
+        <section id="viewListen" class="w-full hidden flex-col items-center gap-5">
+            <!-- 頂部控制列 -->
+            <div class="w-full flex flex-wrap items-center justify-between gap-3">
+                <button onclick="goHome()" class="kid-btn bg-white px-4 rounded-2xl font-bold text-base flex items-center gap-2">
+                    <span>⬅️</span> <span data-i18n="backHome">返主頁</span>
+                </button>
+
+                <!-- 子模式切換：找部位 / 找功能 / 混合練習 -->
+                <div class="flex flex-wrap items-center gap-1.5 bg-white border-[3px] border-cocoa rounded-2xl p-1">
+                    <button id="subVocab" onclick="setListenSubMode('vocab')" class="kid-btn-sm border-0 shadow-none px-3.5 rounded-xl font-bold text-sm">找部位</button>
+                    <button id="subFunc" onclick="setListenSubMode('func')" class="kid-btn-sm border-0 shadow-none px-3.5 rounded-xl font-bold text-sm">找功能</button>
+                    <button id="subMixed" onclick="setListenSubMode('mixed')" class="kid-btn-sm border-0 shadow-none px-3.5 rounded-xl font-bold text-sm bg-butter">混合練習</button>
+                </div>
+            </div>
+
+            <!-- 題目卡 -->
+            <div class="w-full max-w-3xl bg-white border-[3px] border-cocoa rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_rgba(90,70,59,0.14)] flex flex-col items-center text-center gap-4">
+                <div class="w-full flex flex-wrap items-center justify-between gap-2">
+                    <span id="listenBadge" class="px-3.5 py-1 rounded-full bg-peach/70 border-2 border-cocoa text-xs sm:text-sm font-bold">詞彙辨識</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="togglePromptTextBtn" class="kid-btn-sm bg-cream px-3 rounded-xl text-xs sm:text-sm font-bold">隱藏題目字</button>
+                        <button id="toggleCardLabelBtn" class="kid-btn-sm bg-cream px-3 rounded-xl text-xs sm:text-sm font-bold">顯示圖卡名</button>
+                        <button id="toggleCardCountBtn" class="kid-btn-sm bg-cream px-3 rounded-xl text-xs sm:text-sm font-bold">3 張卡</button>
+                    </div>
+                </div>
+
+                <p id="listenPromptText" class="text-2xl sm:text-3xl font-black text-cocoa leading-snug min-h-[2.5rem]">
+                    請你搵出「眼睛」！
+                </p>
+
+                <button id="listenReplayBtn" class="kid-btn bg-sky px-8 py-3 rounded-2xl text-lg sm:text-xl font-black flex items-center gap-2.5">
+                    <span>🔊</span> <span id="listenReplayLabel">再聽一次</span>
+                </button>
+            </div>
+
+            <!-- 選項圖卡區 -->
+            <div id="listenOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full max-w-4xl">
+                <!-- JS 動態生成 3 或 4 張大圖卡 -->
+            </div>
+
+            <!-- 回饋區 -->
+            <div id="listenFeedback" class="min-h-[4.2rem] w-full max-w-2xl flex items-center justify-center text-center"></div>
+        </section>
+
+        <!-- ==================== 模式二：我會講句子 ==================== -->
+        <section id="viewSpeak" class="w-full hidden flex-col items-center gap-5">
+            <div class="w-full flex flex-wrap items-center justify-between gap-3">
+                <button onclick="goHome()" class="kid-btn bg-white px-4 rounded-2xl font-bold text-base flex items-center gap-2">
+                    <span>⬅️</span> <span data-i18n="backHome">返主頁</span>
+                </button>
+                <div class="flex items-center gap-2">
+                    <button id="speakHideTextBtn" class="kid-btn-sm bg-white px-4 rounded-2xl font-bold text-sm">隱藏文字提示</button>
+                </div>
+            </div>
+
+            <div class="w-full max-w-3xl bg-white border-[3px] border-cocoa rounded-3xl p-5 sm:p-7 shadow-[0_6px_0_rgba(90,70,59,0.14)] flex flex-col items-center gap-5">
+                <!-- 切換部位與插畫 -->
+                <div class="w-full flex items-center justify-center gap-3 sm:gap-6">
+                    <button id="speakPrevBtn" class="kid-btn bg-cream px-4 rounded-2xl text-xl font-black" aria-label="上一個">◀️</button>
+                    <div id="speakIllusBox" class="illus-frame w-44 h-44 sm:w-56 sm:h-56 rounded-3xl border-[3px] border-cocoa p-3 shadow-sm cursor-pointer">
+                        <!-- JS 填入圖片 -->
+                    </div>
+                    <button id="speakNextBtn" class="kid-btn bg-cream px-4 rounded-2xl text-xl font-black" aria-label="下一個">▶️</button>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <span id="speakPartCounter" class="text-sm font-bold text-cocoaSoft bg-cream px-3 py-1 rounded-full border border-cocoa/30">1 / 6</span>
+                    <button id="speakRandomBtn" class="kid-btn-sm bg-butter/80 px-4 rounded-xl text-sm font-bold flex items-center gap-1">
+                        <span>🎲</span> <span id="speakRandomLabel">隨機轉一個</span>
+                    </button>
+                </div>
+
+                <!-- 句型鷹架卡 -->
+                <div id="speakScaffoldBox" class="w-full bg-butter/40 border-[3px] border-dashed border-cocoa rounded-2xl px-5 py-4 text-center">
+                    <p id="speakSentenceText" class="text-2xl sm:text-3xl font-bold text-cocoa leading-relaxed">
+                        我會用 <strong class="px-2 py-0.5 rounded-xl bg-white border-2 border-cocoa">眼睛</strong> 嚟 <strong class="px-2 py-0.5 rounded-xl bg-mint border-2 border-cocoa">睇圖書</strong>。
+                    </p>
+                </div>
+
+                <!-- 動作選擇籌碼 (3選1) -->
+                <div class="w-full flex flex-col items-center gap-2.5">
+                    <p id="speakChoiceHint" class="text-sm sm:text-base font-bold text-cocoaSoft">揀一個動作，砌出新句子：</p>
+                    <div id="speakActionChips" class="flex flex-wrap items-center justify-center gap-3 w-full">
+                        <!-- JS 動態生成 -->
+                    </div>
+                </div>
+
+                <!-- 示範朗讀 / 錄音練習 / 播放 / 領取星星 -->
+                <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t-2 border-cream">
+                    <button id="speakDemoBtn" class="kid-btn bg-sky px-5 py-3 rounded-2xl font-black text-lg flex items-center justify-center gap-2">
+                        <span>🔊</span> <span id="speakDemoLabel">示範朗讀</span>
+                    </button>
+                    <button id="speakRecordBtn" class="kid-btn bg-peach px-5 py-3 rounded-2xl font-black text-lg flex items-center justify-center gap-2">
+                        <span>🎙️</span> <span id="speakRecordLabel">錄音練習</span>
+                    </button>
+                </div>
+
+                <div class="w-full flex flex-wrap items-center justify-center gap-3">
+                    <button id="speakPlayRecBtn" class="kid-btn bg-butter px-6 py-3 rounded-2xl font-black text-lg hidden items-center justify-center gap-2">
+                        <span>▶️</span> <span id="speakPlayRecLabel">聽返自己把聲</span>
+                    </button>
+                    <button id="speakDoneBtn" class="kid-btn bg-mint px-8 py-3 rounded-2xl font-black text-lg flex items-center justify-center gap-2">
+                        <span>⭐</span> <span id="speakDoneLabel">我講完啦！</span>
+                    </button>
+                </div>
+
+                <p id="speakStatusMsg" class="min-h-[1.75rem] text-sm sm:text-base font-bold text-cocoaSoft text-center"></p>
+            </div>
+        </section>
+
+        <!-- ==================== 模式三：功能配對樂 ==================== -->
+        <section id="viewMatch" class="w-full hidden flex-col items-center gap-5">
+            <div class="w-full flex flex-wrap items-center justify-between gap-3">
+                <button onclick="goHome()" class="kid-btn bg-white px-4 rounded-2xl font-bold text-base flex items-center gap-2">
+                    <span>⬅️</span> <span data-i18n="backHome">返主頁</span>
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center gap-1 bg-white border-[3px] border-cocoa rounded-2xl p-1">
+                        <button id="matchEasyBtn" onclick="setMatchDifficulty(3)" class="kid-btn-sm border-0 shadow-none px-3.5 rounded-xl font-bold text-sm bg-butter">輕鬆 (3組)</button>
+                        <button id="matchHardBtn" onclick="setMatchDifficulty(6)" class="kid-btn-sm border-0 shadow-none px-3.5 rounded-xl font-bold text-sm">挑戰 (6組)</button>
+                    </div>
+                    <button onclick="startMatchRound()" class="kid-btn-sm bg-sky px-4 rounded-2xl font-bold text-sm flex items-center gap-1">
+                        <span>🔄</span> <span id="matchShuffleLabel">重新洗牌</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white border-[3px] border-cocoa rounded-2xl px-5 py-2.5 text-center font-bold text-base sm:text-lg text-cocoa shadow-sm flex flex-wrap items-center justify-center gap-3">
+                <span id="matchInstruction">將「身體部位」同「對應動作」配成一對！</span>
+                <span class="px-3 py-0.5 rounded-full bg-mint/70 border-2 border-cocoa text-sm">
+                    <span id="matchProgressLabel">已配對</span>：<span id="matchCount">0</span> / <span id="matchTotal">3</span>
+                </span>
+            </div>
+
+            <!-- 翻牌網格 -->
+            <div id="matchGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 w-full max-w-4xl">
+                <!-- JS 動態生成 -->
+            </div>
+
+            <div id="matchFeedback" class="min-h-[3.5rem] text-center font-black text-lg sm:text-xl text-cocoa flex items-center justify-center"></div>
+        </section>
+
+    </main>
+
+    <!-- 底部：家長與治療師教學小貼士（可收合） -->
+    <footer class="w-full max-w-5xl mx-auto px-4 pb-6 pt-2">
+        <div class="bg-white/95 border-[3px] border-cocoa rounded-3xl p-4 sm:p-5 shadow-[0_4px_0_rgba(90,70,59,0.12)]">
+            <button id="tipsToggleBtn" class="w-full flex items-center justify-between text-left focus:outline-none min-h-[44px]">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">💡</span>
+                    <span id="tipsHeading" class="font-black text-cocoa text-base sm:text-lg">給家長與治療師的教學小貼士</span>
+                </div>
+                <span id="tipsArrow" class="text-cocoa font-bold text-sm px-3 py-1 rounded-full bg-butter border-2 border-cocoa">收起 ▲</span>
+            </button>
+            <div id="tipsContent" class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4 text-sm sm:text-base text-cocoaSoft leading-relaxed">
+                <div class="bg-cream rounded-2xl p-3.5 border-2 border-butter/60">
+                    <p id="tip1Title" class="font-black text-cocoa mb-1">1. 配合指認自己身體</p>
+                    <p id="tip1Body">每次答啱或撳圖卡時，邀請小朋友指一指自己嘅對應部位（例如：「你嘅眼睛喺邊度呀？」），加強圖片同真實身體嘅連結。</p>
+                </div>
+                <div class="bg-cream rounded-2xl p-3.5 border-2 border-mint/70">
+                    <p id="tip2Title" class="font-black text-cocoa mb-1">2. 擴展句型（Expansion）</p>
+                    <p id="tip2Body">若果小朋友只係講「睇書」，可以溫柔咁重覆並加長句子：「係呀，我會用眼睛嚟睇圖書！」，引導佢慢慢跟讀完整句。</p>
+                </div>
+                <div class="bg-cream rounded-2xl p-3.5 border-2 border-sky/70">
+                    <p id="tip3Title" class="font-black text-cocoa mb-1">3. 提供二選一提示</p>
+                    <p id="tip3Body">遇到唔確定嘅題目時，先俾 3 至 5 秒思考時間；有需要時可給予二選一提示（例如：「係用嚟聽音樂，定係聞花香㗎？」）。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== 彈窗：更換圖片（離線支援） ==================== -->
+    <div id="settingsModal" class="fixed inset-0 bg-cocoa/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white border-[4px] border-cocoa rounded-[2rem] p-5 sm:p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_10px_0_rgba(90,70,59,0.28)] animate-pop-in">
+            <div class="flex items-center justify-between mb-2">
+                <h2 id="settingsTitle" class="text-xl sm:text-2xl font-black text-cocoa flex items-center gap-2">⚙️ 更換圖片（家長／治療師）</h2>
+                <button id="closeSettingsBtn" class="kid-btn-sm bg-cream px-3.5 rounded-xl font-black text-lg" aria-label="關閉">✕</button>
+            </div>
+            <p id="settingsDesc" class="text-sm text-cocoaSoft mb-4">如果離線開啟檔案無法顯示預設插畫，可以為每個身體部位上傳本地圖片（會儲存在此瀏覽器內）。</p>
+
+            <div id="settingsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-5">
+                <!-- JS 動態生成 6 個上傳項 -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t-2 border-cream">
+                <button id="resetImagesBtn" class="kid-btn-sm bg-peach px-4 rounded-xl font-bold text-sm">恢復預設圖片</button>
+                <button id="doneSettingsBtn" class="kid-btn-sm bg-mint px-6 rounded-xl font-black text-base">完成</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 彈窗：配對完成 / 集滿5星慶祝 ==================== -->
+    <div id="celebrationModal" class="fixed inset-0 bg-cocoa/45 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="bg-white border-[4px] border-cocoa rounded-[2rem] p-6 sm:p-8 max-w-md w-full text-center shadow-[0_10px_0_rgba(90,70,59,0.3)] animate-pop-in">
+            <div id="celebEmoji" class="text-6xl mb-3">🎉⭐🎉</div>
+            <h2 id="celebTitle" class="text-2xl sm:text-3xl font-black text-cocoa mb-2">好叻呀！集滿 5 粒星！</h2>
+            <p id="celebDesc" class="text-base sm:text-lg font-medium text-cocoaSoft mb-2">你今日好用心聽同講，真係超級棒嘅小探索家！</p>
+            <p id="celebTotal" class="text-sm font-bold text-cocoaSoft bg-butter/50 inline-block px-3.5 py-1 rounded-full border border-cocoa/30 mb-6">累積總星星：5 ⭐</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="celebPrimaryBtn" class="kid-btn bg-mint px-6 py-3 rounded-2xl font-black text-lg">繼續玩 ✨</button>
+                <button id="celebHomeBtn" class="kid-btn bg-butter px-6 py-3 rounded-2xl font-black text-lg">返主頁</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+         * 1. 核心資料：6 個身體部位與預設插畫檔名
+         * ========================================================= */
+        const BODY_PARTS = [
+            {
+                id: 'eye',
+                defaultImg: '32ff6267.jpeg',
+                fallbackEmoji: '👀',
+                name: { hk: '眼睛', tw: '眼睛' },
+                matchAction: { emoji: '📖', hk: '睇圖書', tw: '看書' },
+                funcPrompt: { hk: '我哋用邊度嚟睇圖書㗎？', tw: '我們用哪裡來看書呢？' },
+                funcShort: { hk: '睇圖書', tw: '看書' },
+                glossaryPhrase: { hk: '呢個係眼睛，我會用眼睛嚟睇圖書。', tw: '這是眼睛，我會用眼睛來看書。' },
+                actions: [
+                    { emoji: '📖', hk: '睇圖書', tw: '看書' },
+                    { emoji: '📺', hk: '睇電視', tw: '看電視' },
+                    { emoji: '🔍', hk: '搵嘢', tw: '找東西' }
+                ]
+            },
+            {
+                id: 'ear',
+                defaultImg: 'e3efe12c.jpeg',
+                fallbackEmoji: '👂',
+                name: { hk: '耳朵', tw: '耳朵' },
+                matchAction: { emoji: '🎵', hk: '聽音樂', tw: '聽音樂' },
+                funcPrompt: { hk: '我哋用邊度嚟聽音樂㗎？', tw: '我們用哪裡來聽音樂呢？' },
+                funcShort: { hk: '聽音樂', tw: '聽音樂' },
+                glossaryPhrase: { hk: '呢個係耳朵，我會用耳朵嚟聽音樂。', tw: '這是耳朵，我會用耳朵來聽音樂。' },
+                actions: [
+                    { emoji: '🎵', hk: '聽音樂', tw: '聽音樂' },
+                    { emoji: '📚', hk: '聽故事', tw: '聽故事' },
+                    { emoji: '🎶', hk: '聽歌', tw: '聽歌' }
+                ]
+            },
+            {
+                id: 'mouth',
+                defaultImg: '40a2cafb.jpeg',
+                fallbackEmoji: '👄',
+                name: { hk: '嘴巴', tw: '嘴巴' },
+                matchAction: { emoji: '🍚', hk: '食飯', tw: '吃飯' },
+                funcPrompt: { hk: '我哋用邊度嚟食飯同講嘢㗎？', tw: '我們用哪裡來吃飯和說話呢？' },
+                funcShort: { hk: '食飯同講嘢', tw: '吃飯和說話' },
+                glossaryPhrase: { hk: '呢個係嘴巴，我會用嘴巴嚟食飯同講嘢。', tw: '這是嘴巴，我會用嘴巴來吃飯和說話。' },
+                actions: [
+                    { emoji: '🍚', hk: '食飯', tw: '吃飯' },
+                    { emoji: '🎤', hk: '唱歌', tw: '唱歌' },
+                    { emoji: '🥤', hk: '飲水', tw: '喝水' }
+                ]
+            },
+            {
+                id: 'nose',
+                defaultImg: '1ba7e901.jpeg',
+                fallbackEmoji: '👃',
+                name: { hk: '鼻子', tw: '鼻子' },
+                matchAction: { emoji: '🌸', hk: '聞花香', tw: '聞花香' },
+                funcPrompt: { hk: '我哋用邊度嚟聞花香㗎？', tw: '我們用哪裡來聞花香呢？' },
+                funcShort: { hk: '聞花香', tw: '聞花香' },
+                glossaryPhrase: { hk: '呢個係鼻子，我會用鼻子嚟聞花香。', tw: '這是鼻子，我會用鼻子來聞花香。' },
+                actions: [
+                    { emoji: '🌸', hk: '聞花香', tw: '聞花香' },
+                    { emoji: '🍲', hk: '聞飯香', tw: '聞飯香' },
+                    { emoji: '🌬️', hk: '呼吸', tw: '呼吸' }
+                ]
+            },
+            {
+                id: 'hand',
+                defaultImg: 'fda2f429.jpeg',
+                fallbackEmoji: '✋',
+                name: { hk: '手', tw: '手' },
+                matchAction: { emoji: '🖍️', hk: '畫畫', tw: '畫畫' },
+                funcPrompt: { hk: '我哋用邊度嚟畫畫同拍手㗎？', tw: '我們用哪裡來畫畫和拍手呢？' },
+                funcShort: { hk: '畫畫同拍手', tw: '畫畫和拍手' },
+                glossaryPhrase: { hk: '呢個係手，我會用手嚟畫畫同拍手。', tw: '這是手，我會用手來畫畫和拍手。' },
+                actions: [
+                    { emoji: '🖍️', hk: '畫畫', tw: '畫畫' },
+                    { emoji: '👏', hk: '拍手', tw: '拍手' },
+                    { emoji: '🧼', hk: '洗手', tw: '洗手' }
+                ]
+            },
+            {
+                id: 'foot',
+                defaultImg: 'a7bd2570.jpeg',
+                fallbackEmoji: '🦶',
+                name: { hk: '腳', tw: '腳' },
+                matchAction: { emoji: '⚽', hk: '踢波', tw: '踢球' },
+                funcPrompt: { hk: '我哋用邊度嚟行路同踢波㗎？', tw: '我們用哪裡來走路和踢球呢？' },
+                funcShort: { hk: '行路同踢波', tw: '走路和踢球' },
+                glossaryPhrase: { hk: '呢個係腳，我會用腳嚟行路同踢波。', tw: '這是腳，我會用腳來走路和踢球。' },
+                actions: [
+                    { emoji: '🚶', hk: '行路', tw: '走路' },
+                    { emoji: '⚽', hk: '踢波', tw: '踢球' },
+                    { emoji: '🦘', hk: '跳高', tw: '跳高' }
+                ]
+            }
+        ];
+
+        const STORAGE_IMG_KEY = 'lble_custom_images_v1';
+
+        /* =========================================================
+         * 2. 多語系介面文案 (hk = 粵語, tw = 國語)
+         * ========================================================= */
+        const I18N = {
+            hk: {
+                appSubtitle: '一齊聽、一齊講、認識我嘅身體！',
+                langLabel: '粵語 (HK)',
+                soundOn: '開聲',
+                soundOff: '靜音',
+                welcomeTitle: '👋 你好呀小探索家！今日想玩邊個遊戲？',
+                welcomeDesc: '儲滿 5 粒小星星就會有驚喜慶祝，一齊加油啦！',
+                m1Title: '聽指令找一找',
+                m1Desc: '聽清楚題目，搵出正確嘅身體部位同功能！',
+                m2Title: '我會講句子',
+                m2Desc: '揀選動作砌出完整句子，仲可以錄音跟讀！',
+                m3Title: '功能配對樂',
+                m3Desc: '翻開卡片，將身體部位同對應動作配成一對！',
+                glossaryHint: '撳一下聽發音',
+                backHome: '返主頁',
+                hidePrompt: '隱藏題目字',
+                showPrompt: '顯示題目字',
+                hideLabel: '隱藏圖卡名',
+                showLabel: '顯示圖卡名',
+                cardsUnit: '張卡',
+                replay: '再聽一次',
+                nextQ: '下一題',
+                vocabBadge: '找部位・詞彙辨識',
+                funcBadge: '找功能・用途理解',
+                speakHide: '隱藏文字提示',
+                speakShow: '顯示文字提示',
+                speakRandom: '隨機轉一個',
+                speakChoiceHint: '揀一個動作，砌出新句子：',
+                speakDemo: '示範朗讀',
+                speakRecord: '錄音練習',
+                speakStop: '停止錄音',
+                speakPlay: '聽返自己把聲',
+                speakDone: '我講完啦！',
+                matchEasy: '輕鬆 (3組)',
+                matchHard: '挑戰 (6組)',
+                matchShuffle: '重新洗牌',
+                matchInst: '將「身體部位」同「對應動作」配成一對！',
+                matchProg: '已配對',
+                tipsOpen: '展開 ▼',
+                tipsClose: '收起 ▲',
+                tip1Body: '每次答啱或撳圖卡時，邀請小朋友指一指自己嘅對應部位（例如：「你嘅眼睛喺邊度呀？」），加強圖片同真實身體嘅連結。',
+                tip2Body: '若果小朋友只係講「睇書」，可以溫柔咁重覆並加長句子：「係呀，我會用眼睛嚟睇圖書！」，引導佢慢慢跟讀完整句。',
+                tip3Body: '遇到唔確定嘅題目時，先俾 3 至 5 秒思考時間；有需要時可給予二選一提示（例如：「係用嚟聽音樂，定係聞花香㗎？」）。',
+                celebStarTitle: '好叻呀！儲滿 5 粒星！',
+                celebStarDesc: '你今日好用心聽同講，真係超級棒嘅小探索家！',
+                celebMatchTitle: '全部配對成功！',
+                celebMatchDesc: '你好快就幫身體部位搵到好朋友，送你一粒小星星！',
+                celebContinue: '繼續玩 ✨',
+                celebPlayAgain: '再玩一次 🔄',
+                celebHome: '返主頁',
+                celebTotal: (n) => `累積總星星：${n} ⭐`,
+                recListening: '🎙️ 正在錄音… 大聲講出句子啦！（最長 8 秒）',
+                recSaved: '✅ 錄好喇！可以撳「聽返自己把聲」聽下！',
+                recFallback: '🎤 瀏覽器未能開啟咪高峰，已為你模擬錄音練習！大聲講出來就最棒！',
+                recSimDone: '🌟 好清楚呀！記得撳「我講完啦！」攞星星！',
+                speakStarGot: '⭐ 好叻呀！送你一粒小星星！',
+                imgMissing: '暫無圖片\n可按右上⚙️上傳'
+            },
+            tw: {
+                appSubtitle: '一起聽、一起說、認識我的身體！',
+                langLabel: '國語 (TW)',
+                soundOn: '聲音開',
+                soundOff: '靜音',
+                welcomeTitle: '👋 你好呀小探索家！今天想玩哪個遊戲？',
+                welcomeDesc: '集滿 5 顆小星星就會有驚喜慶祝，一起加油吧！',
+                m1Title: '聽指令找一找',
+                m1Desc: '聽清楚題目，找出正確的身體部位和功能！',
+                m2Title: '我會講句子',
+                m2Desc: '選擇動作拼出完整句子，還可以錄音跟讀！',
+                m3Title: '功能配對樂',
+                m3Desc: '翻開卡片，將身體部位和對應動作配成一對！',
+                glossaryHint: '點一下聽發音',
+                backHome: '回主頁',
+                hidePrompt: '隱藏題目字',
+                showPrompt: '顯示題目字',
+                hideLabel: '隱藏圖卡名',
+                showLabel: '顯示圖卡名',
+                cardsUnit: '張卡',
+                replay: '再聽一次',
+                nextQ: '下一題',
+                vocabBadge: '找部位・詞彙辨識',
+                funcBadge: '找功能・用途理解',
+                speakHide: '隱藏文字提示',
+                speakShow: '顯示文字提示',
+                speakRandom: '隨機換一個',
+                speakChoiceHint: '選一個動作，拼出新句子：',
+                speakDemo: '示範朗讀',
+                speakRecord: '錄音練習',
+                speakStop: '停止錄音',
+                speakPlay: '聽聽自己的聲音',
+                speakDone: '我說完啦！',
+                matchEasy: '輕鬆 (3組)',
+                matchHard: '挑戰 (6組)',
+                matchShuffle: '重新洗牌',
+                matchInst: '把「身體部位」和「對應動作」配成一對！',
+                matchProg: '已配對',
+                tipsOpen: '展開 ▼',
+                tipsClose: '收起 ▲',
+                tip1Body: '每次答對或點圖卡時，邀請小朋友指一指自己的對應部位（例如：「你的眼睛在哪裡呢？」），加強圖片與真實身體的連結。',
+                tip2Body: '如果小朋友只說「看書」，可以溫柔重複並加長句子：「對呀，我會用眼睛來看書！」，引導他慢慢跟讀完整句。',
+                tip3Body: '遇到不確定的題目時，先給 3 至 5 秒思考時間；有需要時可給予二選一提示（例如：「是用來聽音樂，還是聞花香呢？」）。',
+                celebStarTitle: '好棒喔！集滿 5 顆星！',
+                celebStarDesc: '你今天好用心聽和說，真是超級棒的小探索家！',
+                celebMatchTitle: '全部配對成功！',
+                celebMatchDesc: '你好快就幫身體部位找到好朋友，送你一顆小星星！',
+                celebContinue: '繼續玩 ✨',
+                celebPlayAgain: '再玩一次 🔄',
+                celebHome: '回主頁',
+                celebTotal: (n) => `累積總星星：${n} ⭐`,
+                recListening: '🎙️ 正在錄音… 大聲說出句子吧！（最長 8 秒）',
+                recSaved: '✅ 錄好囉！可以點「聽聽自己的聲音」聽聽看！',
+                recFallback: '🎤 瀏覽器無法開啟麥克風，已為你模擬錄音練習！大聲說出來就最棒！',
+                recSimDone: '🌟 很清楚喔！記得點「我說完啦！」領星星！',
+                speakStarGot: '⭐ 好棒喔！送你一顆小星星！',
+                imgMissing: '暫無圖片\n可按右上⚙️上傳'
+            }
+        };
+
+        /* =========================================================
+         * 3. 應用程式狀態
+         * ========================================================= */
+        const state = {
+            lang: 'hk', // 'hk' | 'tw'
+            soundOn: true,
+            cycleStars: 0,
+            totalStars: 0,
+            currentView: 'home',
+            customImages: {},
+            voices: [],
+            audioCtx: null,
+            audioUnlocked: false,
+
+            // 模式一
+            listenSubMode: 'mixed', // 'vocab' | 'func' | 'mixed'
+            listenCardCount: 3,     // 3 | 4
+            listenShowPrompt: true,
+            listenShowLabels: false,
+            listenTarget: null,
+            listenIsFunc: false,
+            listenLocked: false,
+            listenAutoTimer: null,
+            listenOptionsList: [],
+            listenPromptStr: '',
+
+            // 模式二
+            speakIndex: 0,
+            speakActionIndex: 0,
+            speakHideText: false,
+            mediaRecorder: null,
+            recChunks: [],
+            recAudioUrl: null,
+            recAudioEl: null,
+            recStopTimer: null,
+            recSimTimer: null,
+            isRecording: false,
+
+            // 模式三
+            matchPairs: 3,
+            matchDeck: [],
+            matchFlipped: [],
+            matchMatched: 0,
+            matchLocked: false,
+            matchFlipBackTimer: null
+        };
+
+        /* =========================================================
+         * 4. 工具：讀取/儲存自訂圖片與渲染圖片 HTML
+         * ========================================================= */
+        function loadCustomImages() {
+            try {
+                const raw = localStorage.getItem(STORAGE_IMG_KEY);
+                if (raw) state.customImages = JSON.parse(raw);
+            } catch (e) {
+                state.customImages = {};
+            }
+        }
+
+        function saveCustomImages() {
+            try {
+                localStorage.setItem(STORAGE_IMG_KEY, JSON.stringify(state.customImages));
+            } catch (e) {
+                console.warn('localStorage quota exceeded or unavailable');
+            }
+        }
+
+        function getPartImageSrc(part) {
+            return state.customImages[part.id] || part.defaultImg;
+        }
+
+        function buildIllusHTML(part, emojiSizeClass = 'text-5xl') {
+            const src = getPartImageSrc(part);
+            const t = I18N[state.lang];
+            const alt = part.name[state.lang];
+            return `
+                <img src="${src}" alt="${alt}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="illus-fallback">
+                    <span class="${emojiSizeClass} mb-1">${part.fallbackEmoji}</span>
+                    <span class="text-xs font-bold leading-tight whitespace-pre-line">${alt}\n${t.imgMissing}</span>
+                </div>
+            `;
+        }
+
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        /* =========================================================
+         * 5. iPadOS / iOS 友善：Web Audio 音效與 Web Speech API
+         * ========================================================= */
+        function unlockAudio() {
+            if (state.audioUnlocked) return;
+            state.audioUnlocked = true;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) {
+                    state.audioCtx = new AudioCtx();
+                    if (state.audioCtx.state === 'suspended') {
+                        state.audioCtx.resume();
+                    }
+                    const buf = state.audioCtx.createBuffer(1, 1, 22050);
+                    const src = state.audioCtx.createBufferSource();
+                    src.buffer = buf;
+                    src.connect(state.audioCtx.destination);
+                    src.start(0);
+                }
+            } catch (e) {}
+
+            try {
+                if ('speechSynthesis' in window) {
+                    loadVoices();
+                    const silent = new SpeechSynthesisUtterance('');
+                    silent.volume = 0;
+                    window.speechSynthesis.speak(silent);
+                }
+            } catch (e) {}
+        }
+
+        function loadVoices() {
+            if (!('speechSynthesis' in window)) return;
+            state.voices = window.speechSynthesis.getVoices() || [];
+        }
+
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function pickBestVoice(langKey) {
+            if (!state.voices.length) loadVoices();
+            const list = state.voices;
+            if (langKey === 'hk') {
+                return (
+                    list.find(v => /zh[-_]HK/i.test(v.lang)) ||
+                    list.find(v => /yue/i.test(v.lang)) ||
+                    list.find(v => /cantonese|sinji/i.test(v.name)) ||
+                    list.find(v => /zh[-_]TW/i.test(v.lang)) ||
+                    list.find(v => /zh/i.test(v.lang)) ||
+                    null
+                );
+            } else {
+                return (
+                    list.find(v => /zh[-_]TW/i.test(v.lang)) ||
+                    list.find(v => /meijia|taiwan/i.test(v.name)) ||
+                    list.find(v => /zh[-_]CN/i.test(v.lang)) ||
+                    list.find(v => /zh/i.test(v.lang)) ||
+                    null
+                );
+            }
+        }
+
+        function speak(text, rate = 0.88) {
+            if (!state.soundOn || !text || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = state.lang === 'hk' ? 'zh-HK' : 'zh-TW';
+                const voice = pickBestVoice(state.lang);
+                if (voice) utter.voice = voice;
+                utter.rate = rate;
+                utter.pitch = 1.06;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                console.warn('TTS error:', e);
+            }
+        }
+
+        function playChime(type = 'success') {
+            if (!state.soundOn) return;
+            try {
+                if (!state.audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) state.audioCtx = new AudioCtx();
+                }
+                if (!state.audioCtx) return;
+                if (state.audioCtx.state === 'suspended') state.audioCtx.resume();
+
+                const now = state.audioCtx.currentTime;
+                const notes = type === 'success'
+                    ? [523.25, 659.25, 783.99] // C5 E5 G5
+                    : type === 'celebrate'
+                        ? [523.25, 659.25, 783.99, 1046.5]
+                        : [329.63, 293.66]; // 溫和提示音
+
+                notes.forEach((freq, i) => {
+                    const osc = state.audioCtx.createOscillator();
+                    const gain = state.audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.09);
+                    gain.gain.setValueAtTime(0.001, now + i * 0.09);
+                    gain.gain.exponentialRampToValueAtTime(type === 'gentle' ? 0.09 : 0.16, now + i * 0.09 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.28);
+                    osc.connect(gain);
+                    gain.connect(state.audioCtx.destination);
+                    osc.start(now + i * 0.09);
+                    osc.stop(now + i * 0.09 + 0.3);
+                });
+            } catch (e) {}
+        }
+
+        /* =========================================================
+         * 6. 星星獎勵與慶祝彈窗
+         * ========================================================= */
+        function awardStar(delayCelebrate = 450) {
+            state.cycleStars += 1;
+            state.totalStars += 1;
+            const el = document.getElementById('starCount');
+            const icon = document.getElementById('headerStarIcon');
+            el.textContent = state.cycleStars;
+            icon.classList.remove('animate-bounce-tap');
+            void icon.offsetWidth;
+            icon.classList.add('animate-bounce-tap');
+
+            if (state.cycleStars >= 5) {
+                setTimeout(() => {
+                    openCelebration('stars');
+                }, delayCelebrate);
+            }
+        }
+
+        function openCelebration(reason) {
+            const t = I18N[state.lang];
+            const modal = document.getElementById('celebrationModal');
+            const emoji = document.getElementById('celebEmoji');
+            const title = document.getElementById('celebTitle');
+            const desc = document.getElementById('celebDesc');
+            const total = document.getElementById('celebTotal');
+            const primaryBtn = document.getElementById('celebPrimaryBtn');
+            const homeBtn = document.getElementById('celebHomeBtn');
+
+            total.textContent = t.celebTotal(state.totalStars);
+            homeBtn.textContent = t.celebHome;
+
+            if (reason === 'stars') {
+                emoji.textContent = '🎉⭐🎉';
+                title.textContent = t.celebStarTitle;
+                desc.textContent = t.celebStarDesc;
+                primaryBtn.textContent = t.celebContinue;
+                primaryBtn.onclick = () => {
+                    state.cycleStars = 0;
+                    document.getElementById('starCount').textContent = '0';
+                    closeCelebration();
+                };
+                homeBtn.onclick = () => {
+                    state.cycleStars = 0;
+                    document.getElementById('starCount').textContent = '0';
+                    closeCelebration();
+                    goHome();
+                };
+                playChime('celebrate');
+                launchConfetti();
+                speak(t.celebStarTitle + t.celebStarDesc);
+            } else {
+                emoji.textContent = '🎊🃏✨';
+                title.textContent = t.celebMatchTitle;
+                desc.textContent = t.celebMatchDesc;
+                primaryBtn.textContent = t.celebPlayAgain;
+                primaryBtn.onclick = () => {
+                    closeCelebration();
+                    startMatchRound();
+                };
+                homeBtn.onclick = () => {
+                    closeCelebration();
+                    goHome();
+                };
+                playChime('celebrate');
+                launchConfetti();
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCelebration() {
+            const modal = document.getElementById('celebrationModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =========================================================
+         * 7. 視圖切換與語言更新
+         * ========================================================= */
+        const views = {
+            home: document.getElementById('viewHome'),
+            listen: document.getElementById('viewListen'),
+            speak: document.getElementById('viewSpeak'),
+            match: document.getElementById('viewMatch')
+        };
+
+        function clearActiveTimers() {
+            if (state.listenAutoTimer) { clearTimeout(state.listenAutoTimer); state.listenAutoTimer = null; }
+            if (state.matchFlipBackTimer) { clearTimeout(state.matchFlipBackTimer); state.matchFlipBackTimer = null; }
+            stopRecordingIfActive();
+        }
+
+        function switchView(name) {
+            clearActiveTimers();
+            state.currentView = name;
+            Object.entries(views).forEach(([k, el]) => {
+                el.classList.toggle('hidden', k !== name);
+                el.classList.toggle('flex', k === name);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            switchView('home');
+        }
+
+        function openMode(mode) {
+            unlockAudio();
+            if (mode === 'listen') {
+                switchView('listen');
+                nextListenQuestion();
+            } else if (mode === 'speak') {
+                switchView('speak');
+                renderSpeakView();
+            } else if (mode === 'match') {
+                switchView('match');
+                startMatchRound();
+            }
+        }
+
+        function applyLanguageUI() {
+            const t = I18N[state.lang];
+            document.documentElement.lang = state.lang === 'hk' ? 'zh-HK' : 'zh-TW';
+            document.getElementById('appSubtitle').textContent = t.appSubtitle;
+            document.getElementById('langLabel').textContent = t.langLabel;
+            document.getElementById('soundLabel').textContent = state.soundOn ? t.soundOn : t.soundOff;
+
+            document.getElementById('welcomeTitle').textContent = t.welcomeTitle;
+            document.getElementById('welcomeDesc').textContent = t.welcomeDesc;
+            document.getElementById('m1Title').textContent = t.m1Title;
+            document.getElementById('m1Desc').textContent = t.m1Desc;
+            document.getElementById('m2Title').textContent = t.m2Title;
+            document.getElementById('m2Desc').textContent = t.m2Desc;
+            document.getElementById('m3Title').textContent = t.m3Title;
+            document.getElementById('m3Desc').textContent = t.m3Desc;
+            document.getElementById('glossaryHint').textContent = t.glossaryHint;
+
+            document.querySelectorAll('[data-i18n="backHome"]').forEach(el => el.textContent = t.backHome);
+
+            // 模式一按鈕文字
+            document.getElementById('togglePromptTextBtn').textContent = state.listenShowPrompt ? t.hidePrompt : t.showPrompt;
+            document.getElementById('toggleCardLabelBtn').textContent = state.listenShowLabels ? t.hideLabel : t.showLabel;
+            document.getElementById('toggleCardCountBtn').textContent = `${state.listenCardCount} ${t.cardsUnit}`;
+            document.getElementById('listenReplayLabel').textContent = t.replay;
+
+            // 模式二按鈕文字
+            document.getElementById('speakHideTextBtn').textContent = state.speakHideText ? t.speakShow : t.speakHide;
+            document.getElementById('speakRandomLabel').textContent = t.speakRandom;
+            document.getElementById('speakChoiceHint').textContent = t.speakChoiceHint;
+            document.getElementById('speakDemoLabel').textContent = t.speakDemo;
+            document.getElementById('speakRecordLabel').textContent = state.isRecording ? t.speakStop : t.speakRecord;
+            document.getElementById('speakPlayRecLabel').textContent = t.speakPlay;
+            document.getElementById('speakDoneLabel').textContent = t.speakDone;
+
+            // 模式三按鈕文字
+            document.getElementById('matchEasyBtn').textContent = t.matchEasy;
+            document.getElementById('matchHardBtn').textContent = t.matchHard;
+            document.getElementById('matchShuffleLabel').textContent = t.matchShuffle;
+            document.getElementById('matchInstruction').textContent = t.matchInst;
+            document.getElementById('matchProgressLabel').textContent = t.matchProg;
+
+            // 教學小貼士
+            const tipsHidden = document.getElementById('tipsContent').classList.contains('hidden');
+            document.getElementById('tipsArrow').textContent = tipsHidden ? t.tipsOpen : t.tipsClose;
+            document.getElementById('tip1Body').textContent = t.tip1Body;
+            document.getElementById('tip2Body').textContent = t.tip2Body;
+            document.getElementById('tip3Body').textContent = t.tip3Body;
+
+            // 重新渲染動態內容
+            renderGlossary();
+            if (state.currentView === 'listen' && state.listenTarget) refreshListenTextOnly();
+            if (state.currentView === 'speak') renderSpeakView(false);
+            if (state.currentView === 'match' && state.matchDeck.length) renderMatchGrid();
+        }
+
+        /* =========================================================
+         * 8. 主頁：身體部位小圖鑑
+         * ========================================================= */
+        function renderGlossary() {
+            const grid = document.getElementById('glossaryGrid');
+            grid.innerHTML = BODY_PARTS.map(part => `
+                <button onclick="onGlossaryTap('${part.id}', this)" class="kid-card kid-card-interactive p-2.5 flex flex-col items-center gap-1.5 bg-white">
+                    <div class="illus-frame w-full aspect-square rounded-2xl p-1">
+                        ${buildIllusHTML(part, 'text-4xl')}
+                    </div>
+                    <span class="text-base sm:text-lg font-black text-cocoa">${part.name[state.lang]}</span>
+                </button>
+            `).join('');
+        }
+
+        function onGlossaryTap(id, btn) {
+            unlockAudio();
+            const part = BODY_PARTS.find(p => p.id === id);
+            if (!part) return;
+            btn.classList.remove('animate-bounce-tap');
+            void btn.offsetWidth;
+            btn.classList.add('animate-bounce-tap');
+            speak(part.glossaryPhrase[state.lang]);
+        }
+
+        /* =========================================================
+         * 9. 模式一：聽指令找一找
+         * ========================================================= */
+        function setListenSubMode(sub) {
+            state.listenSubMode = sub;
+            ['vocab', 'func', 'mixed'].forEach(k => {
+                const btn = document.getElementById('sub' + k.charAt(0).toUpperCase() + k.slice(1));
+                btn.classList.toggle('bg-butter', k === sub);
+            });
+            nextListenQuestion();
+        }
+
+        function buildListenPrompt(target, isFunc) {
+            const name = target.name[state.lang];
+            if (isFunc) {
+                return target.funcPrompt[state.lang];
+            }
+            const templates = state.lang === 'hk'
+                ? [`請你搵出「${name}」！`, `邊張係「${name}」呀？`]
+                : [`請你找出「${name}」！`, `哪一張是「${name}」呢？`];
+            return templates[Math.floor(Math.random() * templates.length)];
+        }
+
+        function nextListenQuestion() {
+            if (state.listenAutoTimer) { clearTimeout(state.listenAutoTimer); state.listenAutoTimer = null; }
+            state.listenLocked = false;
+            document.getElementById('listenFeedback').innerHTML = '';
+
+            const pool = shuffle(BODY_PARTS);
+            const target = pool[0];
+            const options = shuffle(pool.slice(0, state.listenCardCount));
+            state.listenTarget = target;
+            state.listenOptionsList = options;
+
+            if (state.listenSubMode === 'vocab') state.listenIsFunc = false;
+            else if (state.listenSubMode === 'func') state.listenIsFunc = true;
+            else state.listenIsFunc = Math.random() < 0.5;
+
+            refreshListenTextOnly();
+            renderListenOptions();
+            speak(state.listenPromptStr);
+        }
+
+        function refreshListenTextOnly() {
+            const t = I18N[state.lang];
+            const badge = document.getElementById('listenBadge');
+            badge.textContent = state.listenIsFunc ? t.funcBadge : t.vocabBadge;
+            badge.className = `px-3.5 py-1 rounded-full border-2 border-cocoa text-xs sm:text-sm font-bold ${state.listenIsFunc ? 'bg-sky/70' : 'bg-peach/70'}`;
+
+            state.listenPromptStr = buildListenPrompt(state.listenTarget, state.listenIsFunc);
+            const pEl = document.getElementById('listenPromptText');
+            pEl.textContent = state.listenPromptStr;
+            pEl.classList.toggle('invisible', !state.listenShowPrompt);
+        }
+
+        function renderListenOptions() {
+            const container = document.getElementById('listenOptions');
+            container.className = state.listenCardCount === 4
+                ? 'grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-5xl'
+                : 'grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full max-w-4xl';
+
+            container.innerHTML = state.listenOptionsList.map(opt => `
+                <button data-id="${opt.id}" onclick="checkListen('${opt.id}', this)" class="kid-card kid-card-interactive p-4 flex flex-col items-center justify-center gap-2 bg-white">
+                    <div class="illus-frame w-full max-w-[200px] aspect-square rounded-2xl p-2">
+                        ${buildIllusHTML(opt, 'text-6xl')}
+                    </div>
+                    <span class="listen-card-label text-lg font-black text-cocoa ${state.listenShowLabels ? '' : 'hidden'}">${opt.name[state.lang]}</span>
+                </button>
+            `).join('');
+        }
+
+        function checkListen(id, btn) {
+            unlockAudio();
+            if (state.listenLocked) return;
+            const feedback = document.getElementById('listenFeedback');
+            const t = I18N[state.lang];
+            const target = state.listenTarget;
+            const picked = BODY_PARTS.find(p => p.id === id);
+
+            if (id === target.id) {
+                state.listenLocked = true;
+                btn.classList.add('animate-bounce-tap', 'glow-mint');
+                playChime('success');
+
+                const praise = state.lang === 'hk'
+                    ? `好叻呀！呢個就係${target.name.hk}！`
+                    : `好棒喔！這就是${target.name.tw}！`;
+                speak(praise);
+
+                feedback.innerHTML = `
+                    <div class="bg-mint border-[3px] border-cocoa rounded-2xl px-6 py-2.5 font-black text-cocoa text-lg flex flex-wrap items-center justify-center gap-3 animate-pop-in">
+                        <span>🌟 ${praise}</span>
+                        <button onclick="nextListenQuestion()" class="kid-btn-sm bg-white px-4 rounded-xl text-base">${t.nextQ} ➡️</button>
+                    </div>
+                `;
+                awardStar(650);
+                state.listenAutoTimer = setTimeout(() => {
+                    if (state.currentView === 'listen' && state.cycleStars < 5) {
+                        nextListenQuestion();
+                    }
+                }, 1600);
+            } else {
+                btn.classList.remove('animate-wobble');
+                void btn.offsetWidth;
+                btn.classList.add('animate-wobble', 'tint-peach');
+                playChime('gentle');
+                setTimeout(() => btn.classList.remove('tint-peach'), 700);
+
+                const hint = state.lang === 'hk'
+                    ? (state.listenIsFunc
+                        ? `再試下啦！呢個係${picked.name.hk}，我哋要搵${target.funcShort.hk}嗰個呀！`
+                        : `再試下啦！呢個係${picked.name.hk}，我哋要搵${target.name.hk}呀！`)
+                    : (state.listenIsFunc
+                        ? `再試試看喔！這是${picked.name.tw}，我們要找${target.funcShort.tw}的那個喔！`
+                        : `再試試看喔！這是${picked.name.tw}，我們要找${target.name.tw}喔！`);
+                speak(hint);
+
+                feedback.innerHTML = `
+                    <div class="bg-peach/60 border-[2.5px] border-cocoa rounded-2xl px-5 py-2 font-bold text-cocoa text-base sm:text-lg">
+                        💛 ${hint}
+                    </div>
+                `;
+            }
+        }
+
+        /* =========================================================
+         * 10. 模式二：我會講句子（含 MediaRecorder 錄音與降級）
+         * ========================================================= */
+        function getCurrentSpeakSentence() {
+            const part = BODY_PARTS[state.speakIndex];
+            const action = part.actions[state.speakActionIndex];
+            return state.lang === 'hk'
+                ? `我會用${part.name.hk}嚟${action.hk}。`
+                : `我會用${part.name.tw}來${action.tw}。`;
+        }
+
+        function renderSpeakView(clearAudio = true) {
+            const part = BODY_PARTS[state.speakIndex];
+            const action = part.actions[state.speakActionIndex];
+
+            const illusBox = document.getElementById('speakIllusBox');
+            illusBox.innerHTML = buildIllusHTML(part, 'text-7xl');
+            illusBox.onclick = () => {
+                unlockAudio();
+                illusBox.classList.remove('animate-bounce-tap');
+                void illusBox.offsetWidth;
+                illusBox.classList.add('animate-bounce-tap');
+                speak(part.name[state.lang]);
+            };
+
+            document.getElementById('speakPartCounter').textContent = `${state.speakIndex + 1} / ${BODY_PARTS.length}`;
+
+            const box = document.getElementById('speakScaffoldBox');
+            const p = document.getElementById('speakSentenceText');
+            box.classList.toggle('hidden', state.speakHideText);
+            if (!state.speakHideText) {
+                if (state.lang === 'hk') {
+                    p.innerHTML = `我會用 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-white border-2 border-cocoa">${part.name.hk}</strong> 嚟 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-mint border-2 border-cocoa">${action.hk}</strong>。`;
+                } else {
+                    p.innerHTML = `我會用 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-white border-2 border-cocoa">${part.name.tw}</strong> 來 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-mint border-2 border-cocoa">${action.tw}</strong>。`;
+                }
+            }
+
+            const chips = document.getElementById('speakActionChips');
+            chips.innerHTML = part.actions.map((act, idx) => `
+                <button onclick="selectSpeakAction(${idx})" class="kid-btn-sm px-5 py-2.5 rounded-2xl font-bold text-base sm:text-lg flex items-center gap-2 ${idx === state.speakActionIndex ? 'bg-mint' : 'bg-cream'}">
+                    <span class="text-xl">${act.emoji}</span>
+                    <span>${act[state.lang]}</span>
+                </button>
+            `).join('');
+
+            if (clearAudio) {
+                stopRecordingIfActive();
+                resetRecordedAudio();
+                document.getElementById('speakStatusMsg').textContent = '';
+            }
+        }
+
+        function selectSpeakAction(idx) {
+            unlockAudio();
+            state.speakActionIndex = idx;
+            renderSpeakView(false);
+            speak(getCurrentSpeakSentence(), 0.88);
+        }
+
+        function resetRecordedAudio() {
+            if (state.recAudioEl) {
+                state.recAudioEl.pause();
+                state.recAudioEl = null;
+            }
+            if (state.recAudioUrl) {
+                URL.revokeObjectURL(state.recAudioUrl);
+                state.recAudioUrl = null;
+            }
+            const playBtn = document.getElementById('speakPlayRecBtn');
+            playBtn.classList.add('hidden');
+            playBtn.classList.remove('flex');
+        }
+
+        function stopRecordingIfActive() {
+            if (state.recStopTimer) { clearTimeout(state.recStopTimer); state.recStopTimer = null; }
+            if (state.recSimTimer) { clearTimeout(state.recSimTimer); state.recSimTimer = null; }
+            if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+                try { state.mediaRecorder.stop(); } catch (e) {}
+            }
+            state.isRecording = false;
+            const btn = document.getElementById('speakRecordBtn');
+            if (btn) {
+                btn.classList.remove('is-recording');
+                document.getElementById('speakRecordLabel').textContent = I18N[state.lang].speakRecord;
+            }
+        }
+
+        async function toggleRecording() {
+            unlockAudio();
+            const t = I18N[state.lang];
+            const btn = document.getElementById('speakRecordBtn');
+            const label = document.getElementById('speakRecordLabel');
+            const status = document.getElementById('speakStatusMsg');
+
+            if (state.isRecording) {
+                stopRecordingIfActive();
+                return;
+            }
+
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            resetRecordedAudio();
+
+            // 檢查瀏覽器是否支援 MediaRecorder
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+                runSimulatedRecording();
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                state.recChunks = [];
+                const recorder = new MediaRecorder(stream);
+                state.mediaRecorder = recorder;
+
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) state.recChunks.push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    stream.getTracks().forEach(tr => tr.stop());
+                    if (state.recChunks.length > 0) {
+                        const blob = new Blob(state.recChunks, { type: recorder.mimeType || 'audio/webm' });
+                        state.recAudioUrl = URL.createObjectURL(blob);
+                        const playBtn = document.getElementById('speakPlayRecBtn');
+                        playBtn.classList.remove('hidden');
+                        playBtn.classList.add('flex');
+                        status.textContent = I18N[state.lang].recSaved;
+                    }
+                    state.isRecording = false;
+                    btn.classList.remove('is-recording');
+                    label.textContent = I18N[state.lang].speakRecord;
+                };
+
+                recorder.start();
+                state.isRecording = true;
+                btn.classList.add('is-recording');
+                label.textContent = t.speakStop;
+                status.textContent = t.recListening;
+
+                state.recStopTimer = setTimeout(() => {
+                    if (state.isRecording) stopRecordingIfActive();
+                }, 8000);
+            } catch (err) {
+                runSimulatedRecording();
+            }
+        }
+
+        function runSimulatedRecording() {
+            const t = I18N[state.lang];
+            const btn = document.getElementById('speakRecordBtn');
+            const label = document.getElementById('speakRecordLabel');
+            const status = document.getElementById('speakStatusMsg');
+
+            state.isRecording = true;
+            btn.classList.add('is-recording');
+            label.textContent = t.speakStop;
+            status.textContent = t.recFallback;
+
+            state.recSimTimer = setTimeout(() => {
+                state.isRecording = false;
+                btn.classList.remove('is-recording');
+                label.textContent = I18N[state.lang].speakRecord;
+                status.textContent = I18N[state.lang].recSimDone;
+                playChime('success');
+            }, 3000);
+        }
+
+        function playRecordedAudio() {
+            if (!state.recAudioUrl) return;
+            unlockAudio();
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            if (state.recAudioEl) {
+                state.recAudioEl.pause();
+                state.recAudioEl.currentTime = 0;
+            }
+            state.recAudioEl = new Audio(state.recAudioUrl);
+            state.recAudioEl.play().catch(() => {});
+        }
+
+        /* =========================================================
+         * 11. 模式三：功能配對樂
+         * ========================================================= */
+        function setMatchDifficulty(pairs) {
+            state.matchPairs = pairs;
+            document.getElementById('matchEasyBtn').classList.toggle('bg-butter', pairs === 3);
+            document.getElementById('matchHardBtn').classList.toggle('bg-butter', pairs === 6);
+            startMatchRound();
+        }
+
+        function startMatchRound() {
+            if (state.matchFlipBackTimer) { clearTimeout(state.matchFlipBackTimer); state.matchFlipBackTimer = null; }
+            state.matchFlipped = [];
+            state.matchMatched = 0;
+            state.matchLocked = false;
+
+            const chosen = shuffle(BODY_PARTS).slice(0, state.matchPairs);
+            const deck = [];
+            chosen.forEach(part => {
+                deck.push({ pairId: part.id, kind: 'part', part, matched: false, flipped: false });
+                deck.push({ pairId: part.id, kind: 'action', part, matched: false, flipped: false });
+            });
+            state.matchDeck = shuffle(deck);
+
+            document.getElementById('matchCount').textContent = '0';
+            document.getElementById('matchTotal').textContent = String(state.matchPairs);
+            document.getElementById('matchFeedback').textContent = '';
+
+            renderMatchGrid();
+        }
+
+        function renderMatchGrid() {
+            const grid = document.getElementById('matchGrid');
+            grid.className = state.matchPairs === 6
+                ? 'grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl'
+                : 'grid grid-cols-2 sm:grid-cols-3 gap-3.5 sm:gap-5 w-full max-w-3xl';
+
+            const heightCls = state.matchPairs === 6 ? 'h-32 sm:h-40' : 'h-40 sm:h-48';
+
+            grid.innerHTML = state.matchDeck.map((card, idx) => `
+                <div class="flip-card ${heightCls} ${card.flipped || card.matched ? 'flipped' : ''}" data-idx="${idx}" onclick="flipMatch(${idx}, this)">
+                    <div class="flip-card-inner">
+                        <!-- 卡背 -->
+                        <div class="flip-face bg-butter flex flex-col items-center justify-center">
+                            <span class="text-3xl sm:text-4xl">⭐</span>
+                        </div>
+                        <!-- 卡面 -->
+                        <div class="flip-face flip-back flex flex-col items-center justify-center p-2 ${card.kind === 'action' ? 'bg-sky/20' : 'bg-white'} ${card.matched ? 'glow-mint' : ''}">
+                            ${card.kind === 'part'
+                                ? `<div class="illus-frame w-full flex-1 max-h-[76%] rounded-xl p-1">${buildIllusHTML(card.part, 'text-4xl')}</div>
+                                   <span class="text-sm sm:text-base font-black text-cocoa mt-0.5">${card.part.name[state.lang]}</span>`
+                                : `<span class="text-4xl sm:text-5xl mb-1">${card.part.matchAction.emoji}</span>
+                                   <span class="text-sm sm:text-lg font-black text-cocoa text-center">${card.part.matchAction[state.lang]}</span>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function flipMatch(idx, el) {
+            unlockAudio();
+            if (state.matchLocked) return;
+            const card = state.matchDeck[idx];
+            if (card.flipped || card.matched) return;
+
+            card.flipped = true;
+            el.classList.add('flipped');
+            state.matchFlipped.push({ idx, el, card });
+
+            const word = card.kind === 'part' ? card.part.name[state.lang] : card.part.matchAction[state.lang];
+            speak(word);
+
+            if (state.matchFlipped.length === 2) {
+                state.matchLocked = true;
+                const [a, b] = state.matchFlipped;
+
+                if (a.card.pairId === b.card.pairId && a.card.kind !== b.card.kind) {
+                    setTimeout(() => {
+                        a.card.matched = true;
+                        b.card.matched = true;
+                        a.el.querySelector('.flip-back').classList.add('glow-mint');
+                        b.el.querySelector('.flip-back').classList.add('glow-mint');
+                        a.el.classList.add('animate-bounce-tap');
+                        b.el.classList.add('animate-bounce-tap');
+
+                        state.matchMatched += 1;
+                        document.getElementById('matchCount').textContent = String(state.matchMatched);
+                        state.matchFlipped = [];
+                        state.matchLocked = false;
+
+                        const p = a.card.part;
+                        const msg = state.lang === 'hk'
+                            ? `${p.name.hk}可以${p.matchAction.hk}！好叻呀！`
+                            : `${p.name.tw}可以${p.matchAction.tw}！好棒喔！`;
+                        document.getElementById('matchFeedback').textContent = `🎉 ${msg}`;
+                        playChime('success');
+                        speak(msg);
+
+                        if (state.matchMatched === state.matchPairs) {
+                            setTimeout(() => {
+                                const willHitFive = (state.cycleStars + 1) >= 5;
+                                awardStar(150);
+                                if (!willHitFive) {
+                                    openCelebration('match');
+                                }
+                            }, 700);
+                        }
+                    }, 380);
+                } else {
+                    state.matchFlipBackTimer = setTimeout(() => {
+                        a.card.flipped = false;
+                        b.card.flipped = false;
+                        a.el.classList.remove('flipped');
+                        b.el.classList.remove('flipped');
+                        state.matchFlipped = [];
+                        state.matchLocked = false;
+                    }, 1100);
+                }
+            }
+        }
+
+        /* =========================================================
+         * 12. 設定彈窗：更換本地圖片 (FileReader + localStorage)
+         * ========================================================= */
+        function renderSettingsModal() {
+            const grid = document.getElementById('settingsGrid');
+            grid.innerHTML = BODY_PARTS.map(part => `
+                <div class="bg-cream border-2 border-cocoa rounded-2xl p-3 flex flex-col items-center gap-2">
+                    <div class="illus-frame w-24 h-24 rounded-xl border-2 border-cocoa/30 p-1">
+                        ${buildIllusHTML(part, 'text-3xl')}
+                    </div>
+                    <span class="font-black text-sm text-cocoa">${part.name[state.lang]}</span>
+                    <label class="kid-btn-sm bg-sky px-3 rounded-xl text-xs font-bold flex items-center justify-center w-full text-center cursor-pointer">
+                        選擇圖片
+                        <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload('${part.id}', this)">
+                    </label>
+                </div>
+            `).join('');
+        }
+
+        function handleImageUpload(partId, input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                state.customImages[partId] = e.target.result;
+                saveCustomImages();
+                renderSettingsModal();
+                applyLanguageUI();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =========================================================
+         * 13. 彩紙慶祝動畫 (Canvas)
+         * ========================================================= */
+        const confettiCanvas = document.getElementById('confettiCanvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiItems = [];
+        let confettiRAF = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function launchConfetti() {
+            const colors = ['#F7E396', '#B8DEC9', '#A9CEE8', '#F5CBBF', '#FFFFFF'];
+            confettiItems = Array.from({ length: 85 }, () => ({
+                x: Math.random() * confettiCanvas.width,
+                y: -20 - Math.random() * 180,
+                w: 9 + Math.random() * 10,
+                h: 6 + Math.random() * 7,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vy: 2.5 + Math.random() * 3.8,
+                vx: -1.8 + Math.random() * 3.6,
+                rot: Math.random() * 360,
+                vrot: -5 + Math.random() * 10
+            }));
+            if (confettiRAF) cancelAnimationFrame(confettiRAF);
+            tickConfetti();
+        }
+
+        function tickConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            let alive = false;
+            for (const p of confettiItems) {
+                p.y += p.vy;
+                p.x += p.vx;
+                p.rot += p.vrot;
+                if (p.y < confettiCanvas.height + 30) alive = true;
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate(p.rot * Math.PI / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.strokeStyle = '#5A463B';
+                cCtx.lineWidth = 1.5;
+                cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                cCtx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                cCtx.restore();
+            }
+            if (alive) confettiRAF = requestAnimationFrame(tickConfetti);
+            else cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        }
+
+        /* =========================================================
+         * 14. 初始化與事件綁定
+         * ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadCustomImages();
+            applyLanguageUI();
+
+            // 首次觸控解鎖 iOS 音訊
+            document.addEventListener('touchstart', unlockAudio, { once: true, passive: true });
+            document.addEventListener('click', unlockAudio, { once: true });
+
+            document.getElementById('homeBtn').addEventListener('click', goHome);
+
+            // 語言切換
+            document.getElementById('langToggleBtn').addEventListener('click', () => {
+                unlockAudio();
+                state.lang = state.lang === 'hk' ? 'tw' : 'hk';
+                applyLanguageUI();
+                speak(state.lang === 'hk' ? '已經轉做粵語囉！' : '已經切換成國語囉！');
+            });
+
+            // 聲音開關
+            document.getElementById('soundToggleBtn').addEventListener('click', () => {
+                state.soundOn = !state.soundOn;
+                document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+                document.getElementById('soundLabel').textContent = state.soundOn ? I18N[state.lang].soundOn : I18N[state.lang].soundOff;
+                if (!state.soundOn && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+            });
+
+            // 設定彈窗
+            const settingsModal = document.getElementById('settingsModal');
+            document.getElementById('settingsBtn').addEventListener('click', () => {
+                renderSettingsModal();
+                settingsModal.classList.remove('hidden');
+                settingsModal.classList.add('flex');
+            });
+            const closeSettings = () => {
+                settingsModal.classList.add('hidden');
+                settingsModal.classList.remove('flex');
+            };
+            document.getElementById('closeSettingsBtn').addEventListener('click', closeSettings);
+            document.getElementById('doneSettingsBtn').addEventListener('click', closeSettings);
+            document.getElementById('resetImagesBtn').addEventListener('click', () => {
+                state.customImages = {};
+                saveCustomImages();
+                renderSettingsModal();
+                applyLanguageUI();
+            });
+
+            // 教學小貼士收合
+            document.getElementById('tipsToggleBtn').addEventListener('click', () => {
+                const content = document.getElementById('tipsContent');
+                const hidden = content.classList.toggle('hidden');
+                document.getElementById('tipsArrow').textContent = hidden ? I18N[state.lang].tipsOpen : I18N[state.lang].tipsClose;
+            });
+
+            // 模式一按鈕
+            document.getElementById('listenReplayBtn').addEventListener('click', () => {
+                unlockAudio();
+                speak(state.listenPromptStr);
+            });
+            document.getElementById('togglePromptTextBtn').addEventListener('click', () => {
+                state.listenShowPrompt = !state.listenShowPrompt;
+                document.getElementById('listenPromptText').classList.toggle('invisible', !state.listenShowPrompt);
+                document.getElementById('togglePromptTextBtn').textContent = state.listenShowPrompt ? I18N[state.lang].hidePrompt : I18N[state.lang].showPrompt;
+            });
+            document.getElementById('toggleCardLabelBtn').addEventListener('click', () => {
+                state.listenShowLabels = !state.listenShowLabels;
+                document.querySelectorAll('.listen-card-label').forEach(el => el.classList.toggle('hidden', !state.listenShowLabels));
+                document.getElementById('toggleCardLabelBtn').textContent = state.listenShowLabels ? I18N[state.lang].hideLabel : I18N[state.lang].showLabel;
+            });
+            document.getElementById('toggleCardCountBtn').addEventListener('click', () => {
+                state.listenCardCount = state.listenCardCount === 3 ? 4 : 3;
+                document.getElementById('toggleCardCountBtn').textContent = `${state.listenCardCount} ${I18N[state.lang].cardsUnit}`;
+                nextListenQuestion();
+            });
+
+            // 模式二按鈕
+            document.getElementById('speakPrevBtn').addEventListener('click', () => {
+                state.speakIndex = (state.speakIndex - 1 + BODY_PARTS.length) % BODY_PARTS.length;
+                state.speakActionIndex = 0;
+                renderSpeakView(true);
+            });
+            document.getElementById('speakNextBtn').addEventListener('click', () => {
+                state.speakIndex = (state.speakIndex + 1) % BODY_PARTS.length;
+                state.speakActionIndex = 0;
+                renderSpeakView(true);
+            });
+            document.getElementById('speakRandomBtn').addEventListener('click', () => {
+                let next = state.speakIndex;
+                while (next === state.speakIndex) next = Math.floor(Math.random() * BODY_PARTS.length);
+                state.speakIndex = next;
+                state.speakActionIndex = Math.floor(Math.random() * BODY_PARTS[next].actions.length);
+                renderSpeakView(true);
+                speak(getCurrentSpeakSentence(), 0.88);
+            });
+            document.getElementById('speakHideTextBtn').addEventListener('click', () => {
+                state.speakHideText = !state.speakHideText;
+                document.getElementById('speakHideTextBtn').textContent = state.speakHideText ? I18N[state.lang].speakShow : I18N[state.lang].speakHide;
+                renderSpeakView(false);
+            });
+            document.getElementById('speakDemoBtn').addEventListener('click', () => {
+                unlockAudio();
+                speak(getCurrentSpeakSentence(), 0.86);
+            });
+            document.getElementById('speakRecordBtn').addEventListener('click', toggleRecording);
+            document.getElementById('speakPlayRecBtn').addEventListener('click', playRecordedAudio);
+            document.getElementById('speakDoneBtn').addEventListener('click', () => {
+                unlockAudio();
+                playChime('success');
+                document.getElementById('speakStatusMsg').textContent = I18N[state.lang].speakStarGot;
+                speak(state.lang === 'hk' ? '好叻呀！講得好清楚！' : '好棒喔！說得很清楚！');
+                awardStar(500);
+            });
+        });
+    </script>
+</body>
+</html>
