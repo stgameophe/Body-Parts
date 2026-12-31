@@ -640,27 +640,776 @@
                 ]
             }
         ];
-// ... existing code ... -->
+
+        /* =========================================================
+         * 2. 多語言介面文字（粵語 zh-HK / 國語 zh-TW）
+         * ========================================================= */
+        const UI_TEXT = {
+            hk: {
+                htmlLang: 'zh-HK',
+                appTitle: '小小身體語言探索家',
+                appSubtitle: '一齊聽、一齊講、認識我嘅身體！',
+                starBadgeLabel: '小星星',
+                langLabel: '粵語 (HK)',
+                soundOn: '開聲',
+                soundOff: '靜音',
+                welcomeTitle: '👋 你好呀小探索家！今日想玩邊個遊戲？',
+                welcomeDesc: '儲滿 5 粒小星星就會有驚喜慶祝，一齊加油啦！',
+                m1Tag: '模式一・聽覺理解',
+                m1Title: '聽指令找一找',
+                m1Desc: '聽清楚題目，搵出正確嘅身體部位同功能！',
+                m2Tag: '模式二・口語表達',
+                m2Title: '我會講句子',
+                m2Desc: '揀選動作砌出完整句子，仲可以錄音跟讀！',
+                m3Tag: '模式三・語意聯想',
+                m3Title: '功能配對樂',
+                m3Desc: '翻開卡片，將身體部位同對應動作配成一對！',
+                glossaryTitle: '📖 身體部位小圖鑑',
+                glossaryHint: '撳一下聽發音',
+                backHome: '返主頁',
+                subVocab: '找部位',
+                subFunc: '找功能',
+                subMixed: '混合練習',
+                badgeVocab: '詞彙辨識',
+                badgeFunc: '功能理解',
+                hidePromptOn: '顯示題目字',
+                hidePromptOff: '隱藏題目字',
+                showLabelOn: '隱藏圖卡名',
+                showLabelOff: '顯示圖卡名',
+                cardCount: (n) => `${n} 張卡`,
+                vocabPrompt: (name) => `請你搵出「${name}」！`,
+                hiddenPromptPlaceholder: '👂 細心聽，搵出正確嘅圖卡！',
+                listenReplay: '再聽一次',
+                listenCorrect: (name, func) => `🌟 答啱啦！呢個係${name}，用嚟${func}！`,
+                listenWrong: '💛 唔緊要，再聽一次試吓啦！',
+                listenNext: '下一題 ➡️',
+                speakHideTextOn: '顯示文字提示',
+                speakHideTextOff: '隱藏文字提示',
+                speakRandom: '隨機轉一個',
+                speakHiddenScaffold: '❓ 睇住圖畫，試吓自己講出完整句子！',
                 speakChoiceHint: '揀一個動作，砌出新句子：',
                 speakDemo: '聽示範',
                 speakRecord: '錄音講一講',
                 speakStop: '停止錄音',
                 speakPlay: '聽返自己講',
                 speakDone: '我講完啦！拿星星',
+                speakRecordingMsg: '🔴 錄緊音啦，大聲啲講出句子啦！',
+                speakRecordedMsg: '✅ 錄好啦！可以撳「聽返自己講」聽吓！',
+                speakPlayingMsg: '🔊 播放緊你嘅聲音，講得好棒！',
+                speakSimMsg: '🎙️ 模擬錄音中…大聲講俾家長或老師聽啦！',
+                speakSimDoneMsg: '👏 你講得好好呀！撳「我講完啦！拿星星」領獎！',
+                speakDonePraise: '⭐ 好叻呀！送你一粒小星星！',
+                speakAlreadyAwarded: '✨ 呢句已經攞咗星星啦，轉個新動作再試吓！',
                 matchEasy: '輕鬆 (3組 / 6張牌)',
                 matchHard: '挑戰 (6組 / 12張牌)',
                 matchShuffle: '重新洗牌',
-// ... existing code ... -->
+                matchInstruction: '將「身體部位」同「對應動作」配成一對！',
+                matchProgress: '已配對',
+                matchFound: (name, act) => `🌟 配對成功！${name}用嚟${act}！`,
+                matchMiss: '再記一記位置，試吓下一次！',
+                matchCompleteTitle: '🎊 全部配對成功！',
+                matchCompleteDesc: '你嘅記性同語言能力都好犀利，送你一粒小星星！',
+                matchPlayAgain: '再玩一局 🔄',
+                tipsHeading: '給家長與治療師的教學小貼士',
+                tipsCollapse: '收起 ▲',
+                tipsExpand: '展開 ▼',
+                tip1Title: '1. 配合指認自己身體',
+                tip1Body: '每次答啱或撳圖卡時，邀請小朋友指一指自己嘅對應部位（例如：「你嘅眼睛喺邊度呀？」），加強圖片同真實身體嘅連結。',
+                tip2Title: '2. 擴展句型（Expansion）',
+                tip2Body: '若果小朋友只係講「睇書」，可以溫柔咁重覆並加長句子：「係呀，我用眼睛嚟睇書！」，引導佢慢慢跟讀完整句。',
+                tip3Title: '3. 提供二選一提示',
+                tip3Body: '遇到唔確定嘅題目時，先俾 3 至 5 秒思考時間；有需要時可給予二選一提示（例如：「係用嚟聽音樂，定係聞花香㗎？」）。',
+                settingsTitle: '⚙️ 更換圖片（家長／治療師）',
+                settingsDesc: '如果離線開啟檔案無法顯示預設插畫，可以為每個身體部位上傳本地圖片（會儲存在此瀏覽器內）。',
+                uploadBtn: '選擇圖片',
+                customTag: '已自訂',
+                defaultTag: '預設圖',
+                resetImages: '恢復預設圖片',
+                doneBtn: '完成',
+                celeb5Title: '好叻呀！集滿 5 粒星！',
+                celeb5Desc: '你今日好用心聽同講，真係超級棒嘅小探索家！',
+                celeb5Speech: '好叻呀！你集滿五粒小星星啦！真係超級棒嘅小探索家！',
+                celebTotal: (n) => `累積總星星：${n} ⭐`,
+                celebContinue: '繼續玩 ✨'
+            },
+            tw: {
+                htmlLang: 'zh-TW',
+                appTitle: '小小身體語言探索家',
+                appSubtitle: '一起聽、一起說、認識我的身體！',
+                starBadgeLabel: '小星星',
+                langLabel: '國語 (TW)',
+                soundOn: '開聲',
+                soundOff: '靜音',
+                welcomeTitle: '👋 你好呀小探索家！今天想玩哪個遊戲？',
+                welcomeDesc: '集滿 5 顆小星星就會有驚喜慶祝，一起加油吧！',
+                m1Tag: '模式一・聽覺理解',
+                m1Title: '聽指令找一找',
+                m1Desc: '聽清楚題目，找出正確的身體部位和功能！',
+                m2Tag: '模式二・口語表達',
+                m2Title: '我會講句子',
+                m2Desc: '挑選動作拼出完整句子，還可以錄音跟讀！',
+                m3Tag: '模式三・語意聯想',
+                m3Title: '功能配對樂',
+                m3Desc: '翻開卡片，把身體部位和對應動作配成一對！',
+                glossaryTitle: '📖 身體部位小圖鑑',
+                glossaryHint: '點一下聽發音',
+                backHome: '回主頁',
+                subVocab: '找部位',
+                subFunc: '找功能',
+                subMixed: '混合練習',
+                badgeVocab: '詞彙辨識',
+                badgeFunc: '功能理解',
+                hidePromptOn: '顯示題目字',
+                hidePromptOff: '隱藏題目字',
+                showLabelOn: '隱藏圖卡名',
+                showLabelOff: '顯示圖卡名',
+                cardCount: (n) => `${n} 張卡`,
+                vocabPrompt: (name) => `請你找出「${name}」！`,
+                hiddenPromptPlaceholder: '👂 仔細聽，找出正確的圖卡！',
+                listenReplay: '再聽一次',
+                listenCorrect: (name, func) => `🌟 答對了！這是${name}，用來${func}！`,
+                listenWrong: '💛 沒關係，再聽一次試試看！',
+                listenNext: '下一題 ➡️',
+                speakHideTextOn: '顯示文字提示',
+                speakHideTextOff: '隱藏文字提示',
+                speakRandom: '隨機換一個',
+                speakHiddenScaffold: '❓ 看著圖畫，試著自己說出完整句子！',
                 speakChoiceHint: '選一個動作，拼出新句子：',
                 speakDemo: '聽示範',
                 speakRecord: '錄音講一講',
                 speakStop: '停止錄音',
                 speakPlay: '聽聽自己說',
                 speakDone: '我說完啦！拿星星',
+                speakRecordingMsg: '🔴 錄音中，大聲說出句子吧！',
+                speakRecordedMsg: '✅ 錄好了！可以點「聽聽自己說」聽聽看！',
+                speakPlayingMsg: '🔊 正在播放你的聲音，說得很棒！',
+                speakSimMsg: '🎙️ 模擬錄音中…大聲說給家長或老師聽吧！',
+                speakSimDoneMsg: '👏 你說得真好！點「我說完啦！拿星星」領獎！',
+                speakDonePraise: '⭐ 好棒喔！送你一顆小星星！',
+                speakAlreadyAwarded: '✨ 這句已經拿過星星囉，換個新動作再試試！',
                 matchEasy: '輕鬆 (3組 / 6張牌)',
                 matchHard: '挑戰 (6組 / 12張牌)',
                 matchShuffle: '重新洗牌',
-// ... existing code ... -->
+                matchInstruction: '把「身體部位」和「對應動作」配成一對！',
+                matchProgress: '已配對',
+                matchFound: (name, act) => `🌟 配對成功！${name}用來${act}！`,
+                matchMiss: '再記一下位置，試試看下一次！',
+                matchCompleteTitle: '🎊 全部配對成功！',
+                matchCompleteDesc: '你的記性和語言能力都好厲害，送你一顆小星星！',
+                matchPlayAgain: '再玩一局 🔄',
+                tipsHeading: '給家長與治療師的教學小貼士',
+                tipsCollapse: '收起 ▲',
+                tipsExpand: '展開 ▼',
+                tip1Title: '1. 配合指認自己身體',
+                tip1Body: '每次答對或點擊圖卡時，邀請小朋友指一指自己的對應部位（例如：「你的眼睛在哪裡呀？」），加強圖片與真實身體的連結。',
+                tip2Title: '2. 擴展句型（Expansion）',
+                tip2Body: '如果小朋友只說「看書」，可以溫柔地重複並加長句子：「對呀，我用眼睛來看書！」，引導他慢慢跟讀完整句。',
+                tip3Title: '3. 提供二選一提示',
+                tip3Body: '遇到不確定的題目時，先給 3 至 5 秒思考時間；有需要時可給予二選一提示（例如：「是用來聽音樂，還是聞花香呢？」）。',
+                settingsTitle: '⚙️ 更換圖片（家長／治療師）',
+                settingsDesc: '如果離線開啟檔案無法顯示預設插畫，可以為每個身體部位上傳本地圖片（會儲存在此瀏覽器內）。',
+                uploadBtn: '選擇圖片',
+                customTag: '已自訂',
+                defaultTag: '預設圖',
+                resetImages: '恢復預設圖片',
+                doneBtn: '完成',
+                celeb5Title: '好棒喔！集滿 5 顆星！',
+                celeb5Desc: '你今天好用心聽和說，真是超級棒的小探索家！',
+                celeb5Speech: '好棒喔！你集滿五顆小星星了！真是超級棒的小探索家！',
+                celebTotal: (n) => `累積總星星：${n} ⭐`,
+                celebContinue: '繼續玩 ✨'
+            }
+        };
+
+        /* =========================================================
+         * 3. 應用程式狀態與儲存鍵
+         * ========================================================= */
+        const STORAGE_KEY_IMAGES = 'body_parts_custom_images_v1';
+        const STORAGE_KEY_STARS = 'body_parts_total_stars_v1';
+
+        const state = {
+            lang: 'hk',
+            soundOn: true,
+            stars: 0,
+            totalStars: 0,
+            currentView: 'home',
+            tipsOpen: true,
+            customImages: {},
+
+            // 模式一：聽指令找一找
+            listenSubMode: 'mixed', // 'vocab' | 'func' | 'mixed'
+            listenHidePrompt: false,
+            listenShowLabels: false,
+            listenCardCount: 3,
+            listenTarget: null,
+            listenQuestionType: 'vocab',
+            listenOptions: [],
+            listenLocked: false,
+            listenLastTargetId: null,
+            listenNextTimer: null,
+
+            // 模式二：我會講句子
+            speakIndex: 0,
+            speakActionIndex: 0,
+            speakHideText: false,
+            speakAwardedKeys: new Set(),
+            isRecording: false,
+            mediaRecorder: null,
+            mediaStream: null,
+            audioChunks: [],
+            recordedUrl: null,
+            recordedAudio: null,
+            simRecordTimer: null,
+
+            // 模式三：功能配對樂
+            matchPairs: 3,
+            matchCards: [],
+            matchFlipped: [],
+            matchMatchedIds: new Set(),
+            matchLocked: false,
+            matchFlipBackTimer: null,
+
+            // 慶祝彈窗回呼
+            celebOnContinue: null
+        };
+
+        function t() {
+            return UI_TEXT[state.lang];
+        }
+
+        /* =========================================================
+         * 4. 本機儲存安全讀寫
+         * ========================================================= */
+        function loadSavedData() {
+            try {
+                const savedImgs = localStorage.getItem(STORAGE_KEY_IMAGES);
+                if (savedImgs) {
+                    const parsed = JSON.parse(savedImgs);
+                    if (parsed && typeof parsed === 'object') {
+                        state.customImages = parsed;
+                    }
+                }
+                const savedStars = parseInt(localStorage.getItem(STORAGE_KEY_STARS), 10);
+                if (!Number.isNaN(savedStars) && savedStars >= 0) {
+                    state.totalStars = savedStars;
+                    state.stars = savedStars % 5;
+                }
+            } catch (err) {
+                console.warn('無法讀取 localStorage：', err);
+            }
+        }
+
+        function saveCustomImages() {
+            try {
+                localStorage.setItem(STORAGE_KEY_IMAGES, JSON.stringify(state.customImages));
+            } catch (err) {
+                console.warn('無法儲存自訂圖片（可能超出空間或受限）：', err);
+            }
+        }
+
+        function saveTotalStars() {
+            try {
+                localStorage.setItem(STORAGE_KEY_STARS, String(state.totalStars));
+            } catch (err) {
+                console.warn('無法儲存星星數：', err);
+            }
+        }
+
+        /* =========================================================
+         * 5. 柔和音效（Web Audio API）與語音朗讀（Web Speech API）
+         * ========================================================= */
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, duration = 0.14, type = 'sine', delay = 0, volume = 0.16) {
+            if (!state.soundOn) return;
+            try {
+                const ctx = getAudioCtx();
+                if (!ctx) return;
+                const now = ctx.currentTime + delay;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + duration + 0.02);
+            } catch (err) {
+                // 忽略不支援或被封鎖的音效錯誤
+            }
+        }
+
+        const SFX = {
+            tap() { playTone(520, 0.08, 'sine', 0, 0.1); },
+            correct() {
+                playTone(523.25, 0.14, 'triangle', 0, 0.16);
+                playTone(659.25, 0.14, 'triangle', 0.1, 0.16);
+                playTone(783.99, 0.24, 'triangle', 0.2, 0.18);
+            },
+            wrong() {
+                playTone(310, 0.14, 'sine', 0, 0.12);
+                playTone(260, 0.18, 'sine', 0.12, 0.12);
+            },
+            star() {
+                playTone(659.25, 0.12, 'sine', 0, 0.15);
+                playTone(880, 0.22, 'sine', 0.1, 0.16);
+            },
+            fanfare() {
+                const notes = [523.25, 659.25, 783.99, 1046.5];
+                notes.forEach((n, i) => playTone(n, i === 3 ? 0.45 : 0.16, 'triangle', i * 0.11, 0.18));
+            }
+        };
+
+        let availableVoices = [];
+
+        function refreshVoices() {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                availableVoices = window.speechSynthesis.getVoices() || [];
+            } catch (err) {
+                availableVoices = [];
+            }
+        }
+
+        if ('speechSynthesis' in window) {
+            refreshVoices();
+            window.speechSynthesis.onvoiceschanged = refreshVoices;
+        }
+
+        function stopSpeech() {
+            if (!('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+            } catch (err) {}
+        }
+
+        function speakText(text) {
+            if (!state.soundOn || !text || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                const targetLang = state.lang === 'hk' ? 'zh-HK' : 'zh-TW';
+                utter.lang = targetLang;
+                utter.rate = 0.9;
+                utter.pitch = 1.05;
+
+                if (availableVoices.length === 0) refreshVoices();
+                const voice = availableVoices.find(v => v.lang && v.lang.toLowerCase() === targetLang.toLowerCase())
+                    || (state.lang === 'hk'
+                        ? availableVoices.find(v => v.lang && (v.lang.toLowerCase().includes('hk') || v.lang.toLowerCase().includes('yue')))
+                        : availableVoices.find(v => v.lang && (v.lang.toLowerCase().includes('tw') || v.lang.toLowerCase().startsWith('zh'))));
+                if (voice) utter.voice = voice;
+
+                window.speechSynthesis.speak(utter);
+            } catch (err) {
+                console.warn('語音朗讀失敗：', err);
+            }
+        }
+
+        /* =========================================================
+         * 6. 圖片工具與容錯顯示
+         * ========================================================= */
+        function getPartImage(partId) {
+            if (state.customImages[partId]) return state.customImages[partId];
+            const part = BODY_PARTS.find(p => p.id === partId);
+            return part ? part.defaultImg : '';
+        }
+
+        function renderIllusHTML(part, emojiClass = 'text-6xl') {
+            const src = getPartImage(part.id);
+            const alt = part.name[state.lang];
+            return `
+                <img src="${src}" alt="${alt}" onload="handleImgLoad(this)" onerror="handleImgError(this)">
+                <div class="illus-fallback">
+                    <span class="${emojiClass} leading-none">${part.fallbackEmoji}</span>
+                </div>
+            `;
+        }
+
+        function handleImgLoad(img) {
+            img.style.display = 'block';
+            const fb = img.nextElementSibling;
+            if (fb && fb.classList.contains('illus-fallback')) {
+                fb.style.display = 'none';
+            }
+        }
+
+        function handleImgError(img) {
+            img.style.display = 'none';
+            const fb = img.nextElementSibling;
+            if (fb && fb.classList.contains('illus-fallback')) {
+                fb.style.display = 'flex';
+            }
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /* =========================================================
+         * 7. 星星計分、慶祝彈窗與彩紙動畫
+         * ========================================================= */
+        function updateStarUI(animate = false) {
+            const el = document.getElementById('starCount');
+            el.textContent = String(state.stars);
+            if (animate) {
+                const icon = document.getElementById('headerStarIcon');
+                icon.classList.remove('animate-bounce-tap');
+                void icon.offsetWidth;
+                icon.classList.add('animate-bounce-tap');
+            }
+        }
+
+        function addStar(amount = 1, onAfter5Star = null) {
+            state.stars += amount;
+            state.totalStars += amount;
+            saveTotalStars();
+
+            if (state.stars >= 5) {
+                state.stars = 5;
+                updateStarUI(true);
+                SFX.fanfare();
+                launchConfetti();
+                setTimeout(() => {
+                    showCelebration({
+                        emoji: '🎉⭐🎉',
+                        title: t().celeb5Title,
+                        desc: t().celeb5Desc,
+                        primaryText: t().celebContinue,
+                        speech: t().celeb5Speech,
+                        onContinue: () => {
+                            state.stars = 0;
+                            updateStarUI(false);
+                            if (typeof onAfter5Star === 'function') onAfter5Star();
+                        }
+                    });
+                }, 420);
+                return true;
+            } else {
+                updateStarUI(true);
+                return false;
+            }
+        }
+
+        function showCelebration({ emoji, title, desc, primaryText, speech, onContinue }) {
+            document.getElementById('celebEmoji').textContent = emoji || '🎉';
+            document.getElementById('celebTitle').textContent = title;
+            document.getElementById('celebDesc').textContent = desc;
+            document.getElementById('celebTotal').textContent = t().celebTotal(state.totalStars);
+            document.getElementById('celebPrimaryBtn').textContent = primaryText || t().celebContinue;
+            document.getElementById('celebHomeBtn').textContent = t().backHome;
+            state.celebOnContinue = onContinue || null;
+
+            const modal = document.getElementById('celebrationModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (speech) speakText(speech);
+        }
+
+        function closeCelebration() {
+            const modal = document.getElementById('celebrationModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 彩紙動畫
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function launchConfetti() {
+            const canvas = document.getElementById('confettiCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const colors = ['#F7E396', '#B8DEC9', '#A9CEE8', '#F5CBBF', '#F28B82', '#5A463B'];
+            confettiParticles = Array.from({ length: 90 }, () => ({
+                x: Math.random() * canvas.width,
+                y: -20 - Math.random() * canvas.height * 0.4,
+                w: 8 + Math.random() * 8,
+                h: 6 + Math.random() * 10,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: (Math.random() - 0.5) * 4,
+                vy: 3 + Math.random() * 4.5,
+                rot: Math.random() * Math.PI * 2,
+                vRot: (Math.random() - 0.5) * 0.2
+            }));
+
+            if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+            function tick() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                let alive = false;
+                for (const p of confettiParticles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.05;
+                    p.rot += p.vRot;
+                    if (p.y < canvas.height + 30) alive = true;
+
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                    ctx.restore();
+                }
+                if (alive) {
+                    confettiAnimId = requestAnimationFrame(tick);
+                } else {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiAnimId = null;
+                }
+            }
+            tick();
+        }
+
+        /* =========================================================
+         * 8. 畫面切換與主頁圖鑑
+         * ========================================================= */
+        function clearPendingTimers() {
+            if (state.listenNextTimer) {
+                clearTimeout(state.listenNextTimer);
+                state.listenNextTimer = null;
+            }
+            if (state.matchFlipBackTimer) {
+                clearTimeout(state.matchFlipBackTimer);
+                state.matchFlipBackTimer = null;
+            }
+            stopRecordingIfActive(true);
+            stopRecordedPlayback();
+        }
+
+        function switchView(viewName) {
+            clearPendingTimers();
+            stopSpeech();
+            closeCelebration();
+            state.currentView = viewName;
+
+            const views = {
+                home: document.getElementById('viewHome'),
+                listen: document.getElementById('viewListen'),
+                speak: document.getElementById('viewSpeak'),
+                match: document.getElementById('viewMatch')
+            };
+
+            Object.entries(views).forEach(([key, el]) => {
+                if (key === viewName) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            SFX.tap();
+            switchView('home');
+            renderGlossary();
+        }
+
+        function openMode(mode) {
+            SFX.tap();
+            switchView(mode);
+            if (mode === 'listen') {
+                updateListenControlsUI();
+                nextListenQuestion();
+            } else if (mode === 'speak') {
+                renderSpeakView(true);
+            } else if (mode === 'match') {
+                updateMatchDifficultyUI();
+                startMatchRound();
+            }
+        }
+
+        function renderGlossary() {
+            const grid = document.getElementById('glossaryGrid');
+            grid.innerHTML = BODY_PARTS.map(part => `
+                <button onclick="tapGlossaryCard('${part.id}', this)" class="kid-card kid-card-interactive p-2.5 sm:p-3 flex flex-col items-center gap-2 focus:outline-none">
+                    <div class="illus-frame w-full aspect-square rounded-2xl p-1.5">
+                        ${renderIllusHTML(part, 'text-5xl')}
+                    </div>
+                    <span class="text-base sm:text-lg font-black text-cocoa">${part.name[state.lang]}</span>
+                </button>
+            `).join('');
+        }
+
+        function tapGlossaryCard(partId, cardEl) {
+            const part = BODY_PARTS.find(p => p.id === partId);
+            if (!part) return;
+            SFX.tap();
+            cardEl.classList.remove('animate-bounce-tap');
+            void cardEl.offsetWidth;
+            cardEl.classList.add('animate-bounce-tap');
+            speakText(part.glossaryPhrase[state.lang]);
+        }
+
+        /* =========================================================
+         * 9. 模式一：聽指令找一找
+         * ========================================================= */
+        function setListenSubMode(subMode) {
+            SFX.tap();
+            state.listenSubMode = subMode;
+            updateListenControlsUI();
+            nextListenQuestion();
+        }
+
+        function updateListenControlsUI() {
+            const map = {
+                vocab: document.getElementById('subVocab'),
+                func: document.getElementById('subFunc'),
+                mixed: document.getElementById('subMixed')
+            };
+            Object.entries(map).forEach(([key, btn]) => {
+                if (key === state.listenSubMode) {
+                    btn.classList.add('bg-butter');
+                } else {
+                    btn.classList.remove('bg-butter');
+                }
+            });
+            document.getElementById('togglePromptTextBtn').textContent = state.listenHidePrompt ? t().hidePromptOn : t().hidePromptOff;
+            document.getElementById('toggleCardLabelBtn').textContent = state.listenShowLabels ? t().showLabelOn : t().showLabelOff;
+            document.getElementById('toggleCardCountBtn').textContent = t().cardCount(state.listenCardCount);
+        }
+
+        function getListenPromptSentence() {
+            if (!state.listenTarget) return '';
+            return state.listenQuestionType === 'vocab'
+                ? t().vocabPrompt(state.listenTarget.name[state.lang])
+                : state.listenTarget.funcPrompt[state.lang];
+        }
+
+        function nextListenQuestion() {
+            if (state.listenNextTimer) {
+                clearTimeout(state.listenNextTimer);
+                state.listenNextTimer = null;
+            }
+            state.listenLocked = false;
+            document.getElementById('listenFeedback').innerHTML = '';
+
+            // 挑選不連續重複的目標
+            const pool = BODY_PARTS.filter(p => p.id !== state.listenLastTargetId);
+            const target = pool[Math.floor(Math.random() * pool.length)] || BODY_PARTS[0];
+            state.listenTarget = target;
+            state.listenLastTargetId = target.id;
+
+            // 決定題型
+            if (state.listenSubMode === 'vocab') {
+                state.listenQuestionType = 'vocab';
+            } else if (state.listenSubMode === 'func') {
+                state.listenQuestionType = 'func';
+            } else {
+                state.listenQuestionType = state.listenQuestionType === 'vocab' ? 'func' : 'vocab';
+            }
+
+            // 挑選選項
+            const distractors = shuffleArray(BODY_PARTS.filter(p => p.id !== target.id)).slice(0, state.listenCardCount - 1);
+            state.listenOptions = shuffleArray([target, ...distractors]);
+
+            renderListenView();
+            setTimeout(() => speakText(getListenPromptSentence()), 180);
+        }
+
+        function renderListenView() {
+            if (!state.listenTarget) return;
+            const badge = document.getElementById('listenBadge');
+            badge.textContent = state.listenQuestionType === 'vocab' ? t().badgeVocab : t().badgeFunc;
+            badge.className = `px-3.5 py-1 rounded-full border-2 border-cocoa text-xs sm:text-sm font-bold ${
+                state.listenQuestionType === 'vocab' ? 'bg-peach/70' : 'bg-mint/70'
+            }`;
+
+            const promptEl = document.getElementById('listenPromptText');
+            promptEl.textContent = state.listenHidePrompt ? t().hiddenPromptPlaceholder : getListenPromptSentence();
+
+            const grid = document.getElementById('listenOptions');
+            grid.className = state.listenCardCount === 4
+                ? 'grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 w-full max-w-4xl'
+                : 'grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 w-full max-w-4xl';
+
+            grid.innerHTML = state.listenOptions.map(part => `
+                <button onclick="selectListenOption('${part.id}', this)" class="kid-card kid-card-interactive p-4 sm:p-5 flex flex-col items-center justify-center gap-3 focus:outline-none">
+                    <div class="illus-frame w-full max-w-[200px] aspect-square rounded-2xl p-2">
+                        ${renderIllusHTML(part, 'text-7xl')}
+                    </div>
+                    ${state.listenShowLabels ? `<span class="text-xl sm:text-2xl font-black text-cocoa">${part.name[state.lang]}</span>` : ''}
+                </button>
+            `).join('');
+        }
+
+        function selectListenOption(partId, cardEl) {
+            if (state.listenLocked || !state.listenTarget) return;
+            const feedback = document.getElementById('listenFeedback');
+
+            if (partId === state.listenTarget.id) {
+                state.listenLocked = true;
+                cardEl.classList.add('glow-mint', 'animate-bounce-tap');
+                SFX.correct();
+
+                const name = state.listenTarget.name[state.lang];
+                const func = state.listenTarget.funcShort[state.lang];
+                const msg = t().listenCorrect(name, func);
+
+                feedback.innerHTML = `
+                    <div class="animate-pop-in bg-mint/85 border-[3px] border-cocoa rounded-2xl px-5 py-3 flex flex-wrap items-center justify-center gap-3 shadow-sm">
+                        <span class="text-lg sm:text-xl font-black text-cocoa">${msg}</span>
+                        <button onclick="nextListenQuestion()" class="kid-btn-sm bg-white px-4 rounded-xl font-black text-sm sm:text-base">${t().listenNext}</button>
+                    </div>
+                `;
+
+                const triggered5Star = addStar(1, () => {
+                    if (state.currentView === 'listen') nextListenQuestion();
+                });
+
+                if (!triggered5Star) {
+                    speakText(msg.replace('🌟 ', ''));
+                    state.listenNextTimer = setTimeout(() => {
+                        if (state.currentView === 'listen') nextListenQuestion();
+                    }, 2400);
+                }
+            } else {
+                SFX.wrong();
+                cardEl.classList.remove('animate-wobble', 'tint-peach');
+                void cardEl.offsetWidth;
+                cardEl.classList.add('animate-wobble', 'tint-peach');
+                setTimeout(() => cardEl.classList.remove('tint-peach'), 650);
+
+                feedback.innerHTML = `
+                    <div class="animate-pop-in bg-peach/75 border-[3px] border-cocoa rounded-2xl px-5 py-2.5 text-base sm:text-lg font-bold text-cocoa">
+                        ${t().listenWrong}
+                    </div>
+                `;
+                speakText(t().listenWrong.replace('💛 ', ''));
+            }
+        }
+
+        /* =========================================================
+         * 10. 模式二：我會講句子（含錄音與回放）
+         * ========================================================= */
         function getCurrentSpeakSentence() {
             const part = BODY_PARTS[state.speakIndex];
             const action = part.actions[state.speakActionIndex];
@@ -670,13 +1419,23 @@
         }
 
         function renderSpeakView(clearAudio = true) {
-// ... existing code ... -->
+            const part = BODY_PARTS[state.speakIndex];
+            const action = part.actions[state.speakActionIndex];
+
+            const illusBox = document.getElementById('speakIllusBox');
+            illusBox.innerHTML = renderIllusHTML(part, 'text-7xl');
+            document.getElementById('speakPartCounter').textContent = `${state.speakIndex + 1} / ${BODY_PARTS.length}`;
+            document.getElementById('speakHideTextBtn').textContent = state.speakHideText ? t().speakHideTextOn : t().speakHideTextOff;
+
+            const p = document.getElementById('speakSentenceText');
             if (!state.speakHideText) {
                 if (state.lang === 'hk') {
                     p.innerHTML = `我用 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-white border-2 border-cocoa">${part.name.hk}</strong> 嚟 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-mint border-2 border-cocoa">${action.hk}</strong>。`;
                 } else {
                     p.innerHTML = `我用 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-white border-2 border-cocoa">${part.name.tw}</strong> 來 <strong class="inline-block px-2.5 py-0.5 mx-1 rounded-xl bg-mint border-2 border-cocoa">${action.tw}</strong>。`;
                 }
+            } else {
+                p.innerHTML = `<span class="text-xl sm:text-2xl text-cocoaSoft">${t().speakHiddenScaffold}</span>`;
             }
 
             const chips = document.getElementById('speakActionChips');
@@ -688,4 +1447,642 @@
             `).join('');
 
             if (clearAudio) {
-// ... existing code ... -->
+                stopRecordingIfActive(true);
+                clearRecordedAudio();
+                document.getElementById('speakStatusMsg').textContent = '';
+            }
+        }
+
+        function selectSpeakAction(idx) {
+            SFX.tap();
+            state.speakActionIndex = idx;
+            renderSpeakView(false);
+            speakText(getCurrentSpeakSentence());
+        }
+
+        function clearRecordedAudio() {
+            stopRecordedPlayback();
+            if (state.recordedUrl) {
+                try { URL.revokeObjectURL(state.recordedUrl); } catch (err) {}
+                state.recordedUrl = null;
+            }
+            const playBtn = document.getElementById('speakPlayRecBtn');
+            playBtn.classList.add('hidden');
+            playBtn.classList.remove('flex');
+        }
+
+        function stopRecordedPlayback() {
+            if (state.recordedAudio) {
+                try {
+                    state.recordedAudio.pause();
+                    state.recordedAudio.currentTime = 0;
+                } catch (err) {}
+                state.recordedAudio = null;
+            }
+        }
+
+        function setRecordingButtonUI(recording) {
+            const btn = document.getElementById('speakRecordBtn');
+            const label = document.getElementById('speakRecordLabel');
+            if (recording) {
+                btn.classList.add('is-recording');
+                label.textContent = t().speakStop;
+            } else {
+                btn.classList.remove('is-recording');
+                label.textContent = t().speakRecord;
+            }
+        }
+
+        function stopRecordingIfActive(silent = false) {
+            if (state.simRecordTimer) {
+                clearTimeout(state.simRecordTimer);
+                state.simRecordTimer = null;
+                state.isRecording = false;
+                setRecordingButtonUI(false);
+                if (!silent) {
+                    document.getElementById('speakStatusMsg').textContent = t().speakSimDoneMsg;
+                }
+            }
+            if (state.mediaRecorder && state.mediaRecorder.state !== 'inactive') {
+                try { state.mediaRecorder.stop(); } catch (err) {}
+            }
+            if (state.mediaStream) {
+                state.mediaStream.getTracks().forEach(track => track.stop());
+                state.mediaStream = null;
+            }
+            state.isRecording = false;
+            setRecordingButtonUI(false);
+        }
+
+        async function toggleSpeakRecording() {
+            stopSpeech();
+            stopRecordedPlayback();
+
+            if (state.isRecording) {
+                stopRecordingIfActive(false);
+                return;
+            }
+
+            clearRecordedAudio();
+            const statusEl = document.getElementById('speakStatusMsg');
+
+            const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+            if (!canRecord) {
+                startSimulatedRecording();
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                state.mediaStream = stream;
+                state.audioChunks = [];
+
+                let options = {};
+                if (typeof MediaRecorder.isTypeSupported === 'function') {
+                    if (MediaRecorder.isTypeSupported('audio/webm')) {
+                        options = { mimeType: 'audio/webm' };
+                    } else if (MediaRecorder.isTypeSupported('audio/mp4')) {
+                        options = { mimeType: 'audio/mp4' };
+                    }
+                }
+
+                const recorder = new MediaRecorder(stream, options);
+                state.mediaRecorder = recorder;
+
+                recorder.ondataavailable = (e) => {
+                    if (e.data && e.data.size > 0) state.audioChunks.push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    if (state.mediaStream) {
+                        state.mediaStream.getTracks().forEach(track => track.stop());
+                        state.mediaStream = null;
+                    }
+                    state.isRecording = false;
+                    setRecordingButtonUI(false);
+
+                    if (state.audioChunks.length > 0 && state.currentView === 'speak') {
+                        const blob = new Blob(state.audioChunks, { type: options.mimeType || 'audio/webm' });
+                        state.recordedUrl = URL.createObjectURL(blob);
+                        const playBtn = document.getElementById('speakPlayRecBtn');
+                        playBtn.classList.remove('hidden');
+                        playBtn.classList.add('flex');
+                        statusEl.textContent = t().speakRecordedMsg;
+                        SFX.tap();
+                    }
+                };
+
+                recorder.start();
+                state.isRecording = true;
+                setRecordingButtonUI(true);
+                statusEl.textContent = t().speakRecordingMsg;
+            } catch (err) {
+                startSimulatedRecording();
+            }
+        }
+
+        function startSimulatedRecording() {
+            state.isRecording = true;
+            setRecordingButtonUI(true);
+            document.getElementById('speakStatusMsg').textContent = t().speakSimMsg;
+            state.simRecordTimer = setTimeout(() => {
+                state.simRecordTimer = null;
+                state.isRecording = false;
+                setRecordingButtonUI(false);
+                if (state.currentView === 'speak') {
+                    SFX.tap();
+                    document.getElementById('speakStatusMsg').textContent = t().speakSimDoneMsg;
+                }
+            }, 3500);
+        }
+
+        function playRecordedAudio() {
+            if (!state.recordedUrl) return;
+            stopSpeech();
+            stopRecordedPlayback();
+            try {
+                const audio = new Audio(state.recordedUrl);
+                state.recordedAudio = audio;
+                document.getElementById('speakStatusMsg').textContent = t().speakPlayingMsg;
+                audio.onended = () => {
+                    if (state.currentView === 'speak') {
+                        document.getElementById('speakStatusMsg').textContent = t().speakRecordedMsg;
+                    }
+                };
+                audio.play().catch(() => {});
+            } catch (err) {}
+        }
+
+        function completeSpeakPractice() {
+            stopRecordingIfActive(true);
+            const key = `${state.speakIndex}-${state.speakActionIndex}`;
+            const statusEl = document.getElementById('speakStatusMsg');
+
+            if (state.speakAwardedKeys.has(key)) {
+                SFX.tap();
+                statusEl.textContent = t().speakAlreadyAwarded;
+                return;
+            }
+
+            state.speakAwardedKeys.add(key);
+            SFX.star();
+            statusEl.textContent = t().speakDonePraise;
+            const triggered5Star = addStar(1);
+            if (!triggered5Star) {
+                speakText(t().speakDonePraise.replace('⭐ ', ''));
+            }
+        }
+
+        /* =========================================================
+         * 11. 模式三：功能配對樂
+         * ========================================================= */
+        function setMatchDifficulty(pairs) {
+            SFX.tap();
+            state.matchPairs = pairs;
+            updateMatchDifficultyUI();
+            startMatchRound();
+        }
+
+        function updateMatchDifficultyUI() {
+            const easyBtn = document.getElementById('matchEasyBtn');
+            const hardBtn = document.getElementById('matchHardBtn');
+            easyBtn.classList.toggle('bg-butter', state.matchPairs === 3);
+            hardBtn.classList.toggle('bg-butter', state.matchPairs === 6);
+        }
+
+        function startMatchRound() {
+            if (state.matchFlipBackTimer) {
+                clearTimeout(state.matchFlipBackTimer);
+                state.matchFlipBackTimer = null;
+            }
+            const chosen = shuffleArray(BODY_PARTS).slice(0, state.matchPairs);
+            const deck = [];
+            chosen.forEach(part => {
+                deck.push({ uid: `${part.id}-part`, partId: part.id, type: 'part', part });
+                deck.push({ uid: `${part.id}-action`, partId: part.id, type: 'action', part });
+            });
+
+            state.matchCards = shuffleArray(deck);
+            state.matchFlipped = [];
+            state.matchMatchedIds = new Set();
+            state.matchLocked = false;
+
+            document.getElementById('matchCount').textContent = '0';
+            document.getElementById('matchTotal').textContent = String(state.matchPairs);
+            document.getElementById('matchFeedback').textContent = '';
+
+            renderMatchGrid();
+        }
+
+        function renderMatchGrid() {
+            const grid = document.getElementById('matchGrid');
+            grid.className = state.matchPairs === 6
+                ? 'grid grid-cols-3 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl'
+                : 'grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 w-full max-w-3xl';
+
+            grid.innerHTML = state.matchCards.map((card, idx) => {
+                const isMatched = state.matchMatchedIds.has(card.partId);
+                const isFlipped = isMatched || state.matchFlipped.includes(idx);
+                const frontColor = idx % 2 === 0 ? 'bg-butter' : 'bg-sky/75';
+                const backContent = card.type === 'part'
+                    ? `
+                        <div class="illus-frame w-full flex-1 rounded-xl p-1">
+                            ${renderIllusHTML(card.part, 'text-5xl')}
+                        </div>
+                        <span class="text-sm sm:text-base font-black text-cocoa leading-tight">${card.part.name[state.lang]}</span>
+                    `
+                    : `
+                        <span class="text-4xl sm:text-5xl leading-none mb-1">${card.part.matchAction.emoji}</span>
+                        <span class="text-base sm:text-xl font-black text-cocoa leading-tight text-center">${card.part.matchAction[state.lang]}</span>
+                    `;
+
+                return `
+                    <div id="matchCard-${idx}" onclick="flipMatchCard(${idx})" class="flip-card aspect-square ${isFlipped ? 'flipped' : ''}">
+                        <div class="flip-card-inner">
+                            <div class="flip-face ${frontColor} flex flex-col items-center justify-center">
+                                <span class="text-3xl sm:text-4xl opacity-85">⭐</span>
+                            </div>
+                            <div class="flip-face flip-back p-2.5 sm:p-3 flex flex-col items-center justify-center gap-1 ${isMatched ? 'glow-mint bg-mint/25' : ''}">
+                                ${backContent}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function flipMatchCard(idx) {
+            if (state.matchLocked) return;
+            const card = state.matchCards[idx];
+            if (!card) return;
+            if (state.matchMatchedIds.has(card.partId)) return;
+            if (state.matchFlipped.includes(idx)) return;
+
+            SFX.tap();
+            state.matchFlipped.push(idx);
+            const cardEl = document.getElementById(`matchCard-${idx}`);
+            if (cardEl) cardEl.classList.add('flipped');
+
+            const label = card.type === 'part' ? card.part.name[state.lang] : card.part.matchAction[state.lang];
+            speakText(label);
+
+            if (state.matchFlipped.length === 2) {
+                state.matchLocked = true;
+                const [idxA, idxB] = state.matchFlipped;
+                const cardA = state.matchCards[idxA];
+                const cardB = state.matchCards[idxB];
+                const fb = document.getElementById('matchFeedback');
+
+                if (cardA.partId === cardB.partId && cardA.type !== cardB.type) {
+                    state.matchMatchedIds.add(cardA.partId);
+                    document.getElementById('matchCount').textContent = String(state.matchMatchedIds.size);
+
+                    setTimeout(() => {
+                        SFX.correct();
+                        const backA = document.querySelector(`#matchCard-${idxA} .flip-back`);
+                        const backB = document.querySelector(`#matchCard-${idxB} .flip-back`);
+                        if (backA) backA.classList.add('glow-mint', 'bg-mint/25');
+                        if (backB) backB.classList.add('glow-mint', 'bg-mint/25');
+
+                        const msg = t().matchFound(cardA.part.name[state.lang], cardA.part.matchAction[state.lang]);
+                        fb.textContent = msg;
+                        state.matchFlipped = [];
+                        state.matchLocked = false;
+
+                        if (state.matchMatchedIds.size === state.matchPairs) {
+                            launchConfetti();
+                            const triggered5Star = addStar(1, () => {
+                                if (state.currentView === 'match') startMatchRound();
+                            });
+                            if (!triggered5Star) {
+                                speakText(msg.replace('🌟 ', ''));
+                                setTimeout(() => {
+                                    if (state.currentView === 'match') {
+                                        showCelebration({
+                                            emoji: '🎊🃏🎊',
+                                            title: t().matchCompleteTitle,
+                                            desc: t().matchCompleteDesc,
+                                            primaryText: t().matchPlayAgain,
+                                            onContinue: () => startMatchRound()
+                                        });
+                                    }
+                                }, 900);
+                            }
+                        } else {
+                            speakText(msg.replace('🌟 ', ''));
+                        }
+                    }, 300);
+                } else {
+                    fb.textContent = t().matchMiss;
+                    state.matchFlipBackTimer = setTimeout(() => {
+                        SFX.wrong();
+                        const elA = document.getElementById(`matchCard-${idxA}`);
+                        const elB = document.getElementById(`matchCard-${idxB}`);
+                        if (elA) elA.classList.remove('flipped');
+                        if (elB) elB.classList.remove('flipped');
+                        state.matchFlipped = [];
+                        state.matchLocked = false;
+                        state.matchFlipBackTimer = null;
+                    }, 950);
+                }
+            }
+        }
+
+        /* =========================================================
+         * 12. 設定彈窗：離線更換本地圖片
+         * ========================================================= */
+        function openSettingsModal() {
+            SFX.tap();
+            renderSettingsGrid();
+            const modal = document.getElementById('settingsModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettingsModal() {
+            SFX.tap();
+            const modal = document.getElementById('settingsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderSettingsGrid() {
+            const grid = document.getElementById('settingsGrid');
+            grid.innerHTML = BODY_PARTS.map(part => {
+                const isCustom = !!state.customImages[part.id];
+                return `
+                    <div class="bg-cream border-2 border-cocoa rounded-2xl p-3 flex flex-col items-center gap-2">
+                        <div class="illus-frame w-24 h-24 rounded-xl border-2 border-cocoa/40 p-1">
+                            ${renderIllusHTML(part, 'text-4xl')}
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-black text-cocoa text-base">${part.name[state.lang]}</span>
+                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border border-cocoa/30 ${isCustom ? 'bg-mint' : 'bg-white'}">
+                                ${isCustom ? t().customTag : t().defaultTag}
+                            </span>
+                        </div>
+                        <label class="kid-btn-sm bg-sky px-3 py-1.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center w-full text-center cursor-pointer">
+                            ${t().uploadBtn}
+                            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload('${part.id}', this)">
+                        </label>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleImageUpload(partId, inputEl) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const rawDataUrl = e.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    // 縮放至最大 512px 以節省 localStorage 空間
+                    const maxDim = 512;
+                    let { width, height } = img;
+                    if (width > maxDim || height > maxDim) {
+                        const scale = maxDim / Math.max(width, height);
+                        width = Math.round(width * scale);
+                        height = Math.round(height * scale);
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillRect(0, 0, width, height);
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    state.customImages[partId] = canvas.toDataURL('image/jpeg', 0.86);
+                    saveCustomImages();
+                    renderSettingsGrid();
+                    refreshActiveViewImages();
+                };
+                img.src = rawDataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function refreshActiveViewImages() {
+            if (state.currentView === 'home') renderGlossary();
+            else if (state.currentView === 'listen') renderListenView();
+            else if (state.currentView === 'speak') renderSpeakView(false);
+            else if (state.currentView === 'match') renderMatchGrid();
+        }
+
+        function resetCustomImages() {
+            SFX.tap();
+            state.customImages = {};
+            try { localStorage.removeItem(STORAGE_KEY_IMAGES); } catch (err) {}
+            renderSettingsGrid();
+            refreshActiveViewImages();
+        }
+
+        /* =========================================================
+         * 13. 雙語切換與事件綁定
+         * ========================================================= */
+        function applyLanguageUI() {
+            const txt = t();
+            document.documentElement.lang = txt.htmlLang;
+
+            const textMap = {
+                appTitle: txt.appTitle,
+                appSubtitle: txt.appSubtitle,
+                starBadgeLabel: txt.starBadgeLabel,
+                langLabel: txt.langLabel,
+                soundLabel: state.soundOn ? txt.soundOn : txt.soundOff,
+                welcomeTitle: txt.welcomeTitle,
+                welcomeDesc: txt.welcomeDesc,
+                m1Tag: txt.m1Tag,
+                m1Title: txt.m1Title,
+                m1Desc: txt.m1Desc,
+                m2Tag: txt.m2Tag,
+                m2Title: txt.m2Title,
+                m2Desc: txt.m2Desc,
+                m3Tag: txt.m3Tag,
+                m3Title: txt.m3Title,
+                m3Desc: txt.m3Desc,
+                glossaryTitle: txt.glossaryTitle,
+                glossaryHint: txt.glossaryHint,
+                subVocab: txt.subVocab,
+                subFunc: txt.subFunc,
+                subMixed: txt.subMixed,
+                listenReplayLabel: txt.listenReplay,
+                speakRandomLabel: txt.speakRandom,
+                speakChoiceHint: txt.speakChoiceHint,
+                speakDemoLabel: txt.speakDemo,
+                speakRecordLabel: state.isRecording ? txt.speakStop : txt.speakRecord,
+                speakPlayRecLabel: txt.speakPlay,
+                speakDoneLabel: txt.speakDone,
+                matchEasyBtn: txt.matchEasy,
+                matchHardBtn: txt.matchHard,
+                matchShuffleLabel: txt.matchShuffle,
+                matchInstruction: txt.matchInstruction,
+                matchProgressLabel: txt.matchProgress,
+                tipsHeading: txt.tipsHeading,
+                tipsArrow: state.tipsOpen ? txt.tipsCollapse : txt.tipsExpand,
+                tip1Title: txt.tip1Title,
+                tip1Body: txt.tip1Body,
+                tip2Title: txt.tip2Title,
+                tip2Body: txt.tip2Body,
+                tip3Title: txt.tip3Title,
+                tip3Body: txt.tip3Body,
+                settingsTitle: txt.settingsTitle,
+                settingsDesc: txt.settingsDesc,
+                resetImagesBtn: txt.resetImages,
+                doneSettingsBtn: txt.doneBtn
+            };
+
+            Object.entries(textMap).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            });
+
+            document.querySelectorAll('[data-i18n="backHome"]').forEach(el => {
+                el.textContent = txt.backHome;
+            });
+
+            updateListenControlsUI();
+            refreshActiveViewImages();
+        }
+
+        function bindEvents() {
+            document.getElementById('homeBtn').addEventListener('click', goHome);
+
+            document.getElementById('langToggleBtn').addEventListener('click', () => {
+                SFX.tap();
+                stopSpeech();
+                state.lang = state.lang === 'hk' ? 'tw' : 'hk';
+                applyLanguageUI();
+            });
+
+            document.getElementById('soundToggleBtn').addEventListener('click', () => {
+                state.soundOn = !state.soundOn;
+                document.getElementById('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+                document.getElementById('soundLabel').textContent = state.soundOn ? t().soundOn : t().soundOff;
+                if (!state.soundOn) stopSpeech();
+                else SFX.tap();
+            });
+
+            document.getElementById('settingsBtn').addEventListener('click', openSettingsModal);
+            document.getElementById('closeSettingsBtn').addEventListener('click', closeSettingsModal);
+            document.getElementById('doneSettingsBtn').addEventListener('click', closeSettingsModal);
+            document.getElementById('resetImagesBtn').addEventListener('click', resetCustomImages);
+
+            // 模式一按鈕
+            document.getElementById('listenReplayBtn').addEventListener('click', () => {
+                SFX.tap();
+                speakText(getListenPromptSentence());
+            });
+            document.getElementById('togglePromptTextBtn').addEventListener('click', () => {
+                SFX.tap();
+                state.listenHidePrompt = !state.listenHidePrompt;
+                updateListenControlsUI();
+                renderListenView();
+            });
+            document.getElementById('toggleCardLabelBtn').addEventListener('click', () => {
+                SFX.tap();
+                state.listenShowLabels = !state.listenShowLabels;
+                updateListenControlsUI();
+                renderListenView();
+            });
+            document.getElementById('toggleCardCountBtn').addEventListener('click', () => {
+                SFX.tap();
+                state.listenCardCount = state.listenCardCount === 3 ? 4 : 3;
+                updateListenControlsUI();
+                nextListenQuestion();
+            });
+
+            // 模式二按鈕
+            document.getElementById('speakIllusBox').addEventListener('click', () => {
+                const part = BODY_PARTS[state.speakIndex];
+                const box = document.getElementById('speakIllusBox');
+                SFX.tap();
+                box.classList.remove('animate-bounce-tap');
+                void box.offsetWidth;
+                box.classList.add('animate-bounce-tap');
+                speakText(part.name[state.lang]);
+            });
+            document.getElementById('speakPrevBtn').addEventListener('click', () => {
+                SFX.tap();
+                state.speakIndex = (state.speakIndex - 1 + BODY_PARTS.length) % BODY_PARTS.length;
+                state.speakActionIndex = 0;
+                renderSpeakView(true);
+            });
+            document.getElementById('speakNextBtn').addEventListener('click', () => {
+                SFX.tap();
+                state.speakIndex = (state.speakIndex + 1) % BODY_PARTS.length;
+                state.speakActionIndex = 0;
+                renderSpeakView(true);
+            });
+            document.getElementById('speakRandomBtn').addEventListener('click', () => {
+                SFX.tap();
+                let nextIdx = state.speakIndex;
+                while (nextIdx === state.speakIndex && BODY_PARTS.length > 1) {
+                    nextIdx = Math.floor(Math.random() * BODY_PARTS.length);
+                }
+                state.speakIndex = nextIdx;
+                state.speakActionIndex = Math.floor(Math.random() * BODY_PARTS[nextIdx].actions.length);
+                renderSpeakView(true);
+            });
+            document.getElementById('speakHideTextBtn').addEventListener('click', () => {
+                SFX.tap();
+                state.speakHideText = !state.speakHideText;
+                renderSpeakView(false);
+            });
+            document.getElementById('speakDemoBtn').addEventListener('click', () => {
+                SFX.tap();
+                speakText(getCurrentSpeakSentence());
+            });
+            document.getElementById('speakRecordBtn').addEventListener('click', toggleSpeakRecording);
+            document.getElementById('speakPlayRecBtn').addEventListener('click', playRecordedAudio);
+            document.getElementById('speakDoneBtn').addEventListener('click', completeSpeakPractice);
+
+            // 教學小貼士收合
+            document.getElementById('tipsToggleBtn').addEventListener('click', () => {
+                SFX.tap();
+                state.tipsOpen = !state.tipsOpen;
+                document.getElementById('tipsContent').classList.toggle('hidden', !state.tipsOpen);
+                document.getElementById('tipsArrow').textContent = state.tipsOpen ? t().tipsCollapse : t().tipsExpand;
+            });
+
+            // 慶祝彈窗按鈕
+            document.getElementById('celebPrimaryBtn').addEventListener('click', () => {
+                SFX.tap();
+                const cb = state.celebOnContinue;
+                closeCelebration();
+                if (typeof cb === 'function') cb();
+            });
+            document.getElementById('celebHomeBtn').addEventListener('click', () => {
+                if (state.stars >= 5) {
+                    state.stars = 0;
+                    updateStarUI(false);
+                }
+                goHome();
+            });
+
+            // 視窗縮放時更新彩紙畫布
+            window.addEventListener('resize', () => {
+                const canvas = document.getElementById('confettiCanvas');
+                if (canvas) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                }
+            });
+        }
+
+        /* =========================================================
+         * 14. 初始化啟動
+         * ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSavedData();
+            updateStarUI(false);
+            bindEvents();
+            applyLanguageUI();
+            renderGlossary();
+        });
+    </script>
+</body>
+</html>
